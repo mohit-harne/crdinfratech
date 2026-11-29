@@ -1,7 +1,6 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import ThreeGeoBackground from '../components/ThreeGeoBackground.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -11,23 +10,22 @@ interface Props {
 
 const { 
   title, 
-  description = "IMAGIS: Advanced Geospatial Solutions, Drone Photogrammetry, DGPS Surveys, Orthomosaics, DTM/DSM Terrain Modeling."
+  description = "CRD Infratech: Precision Drone Photogrammetry, Airborne LiDAR, DGPS Control Networks, Orthomosaics, and Worksite Geospatial Intelligence."
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-[#FAFAFC] scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | IMAGIS Geospatial Surveys</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/crd_logo.png" />
   </head>
-  <body class="relative bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden">
-    <ThreeGeoBackground />
+  <body class="relative bg-[#FAFAFC] text-[#0F172A] min-h-screen overflow-x-hidden selection:bg-[#0284C7] selection:text-white">
     <Navbar />
-    <main class="relative z-10 pt-20">
+    <main class="relative z-10">
       <slot />
     </main>
     <Footer />

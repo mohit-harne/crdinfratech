@@ -2,60 +2,278 @@
 import Layout from '../layouts/Layout.astro';
 
 const principles = [
-  { title: 'Rigorous Geodetic Calibration', desc: 'Every mission connects to sovereign benchmark monuments and precise GNSS satellite constellations.' },
-  { title: 'Zero Data Compromise', desc: 'Point clouds, DTMs, and orthomosaics undergo dual-tier peer review and ground check-point validation.' },
-  { title: 'Certified Aerial Safety', desc: 'DGCA-licensed remote pilots with full airworthiness clearances and zero-accident telemetry records.' }
+  {
+    code: '01',
+    title: 'Rigorous Geodetic Calibration',
+    desc: 'Every sortie and baseline ties directly into Survey of India (SOI) GTS benchmarks and dual-frequency GNSS constellations (GPS, GLONASS, Galileo, BeiDou).'
+  },
+  {
+    code: '02',
+    title: 'Zero Data Compromise',
+    desc: 'Point clouds, DTMs, and orthomosaics undergo dual-tier peer verification, independent Ground Control Point (GCP) auditing, and strict ASPRS vertical accuracy checks.'
+  },
+  {
+    code: '03',
+    title: 'DGCA & Airspace Compliance',
+    desc: '100% compliant operations with DGCA type-certified UAV platforms, automated digital sky clearance workflows, and licensed remote pilot in command (RPIC) personnel.'
+  }
+];
+
+const hardwareFleet = [
+  {
+    category: 'Aerial Platforms',
+    equipment: 'PPK/RTK Survey Drones & LiDAR Multi-Rotors',
+    spec: 'DGCA Certified · Dual-Frequency GNSS Triggers',
+    detail: 'Autonomous high-overlap flight planning across multi-hectare worksites with sub-centimeter ground sampling distance.'
+  },
+  {
+    category: 'Ground Geodesy',
+    equipment: 'Dual-Frequency DGPS / RTK Base-Rover GNSS',
+    spec: 'Millimeter-Grade Static & Kinematic Baselines',
+    detail: 'Primary monumentation and sovereign datum connectivity establishing precise benchmark networks for highways and railways.'
+  },
+  {
+    category: 'Subsurface & Optical',
+    equipment: 'Ground Penetrating Radar (GPR) & Robotic Total Stations',
+    spec: 'Up to 6m Penetration · 1-Second Angle Accuracy',
+    detail: 'Underground utility identification (SUE Level A/B) and structural deflection monitoring for piers, abutments, and tunnels.'
+  },
+  {
+    category: 'Computational Hub',
+    equipment: 'High-Throughput Photogrammetry & LiDAR Workstations',
+    spec: 'Multi-GPU Cloud Cluster · ASPRS Classification',
+    detail: 'Automated bare-earth stripping, kinematic trajectory refinement, and seamless export to Civil 3D, QGIS, and ArcGIS Pro.'
+  }
+];
+
+const milestones = [
+  { year: '150k+', label: 'Hectares Mapped', sub: 'Highways, solar parks, mining concessions & urban corridors' },
+  { year: '1,200+', label: 'Commercial Sorties', sub: 'Zero-incident DGCA flight operations executed across India' },
+  { year: '±12mm', label: 'RMS Ground Tolerance', sub: 'Tied to national geodetic datums and client check points' },
+  { year: '24-48h', label: 'Deliverable Turnaround', sub: 'Fast-track CAD surfaces, DTM models, and orthophoto tiles' }
+];
+
+const workflowStandards = [
+  { step: '01', title: 'SOI Datum & GCP Network', text: 'Dual-frequency DGPS monumentation tied to sovereign reference benchmarks before takeoff.' },
+  { step: '02', title: 'High-Overlap RTK Drone Flight', text: '80% forward and 75% side overlap with active PPK/RTK trajectory correction.' },
+  { step: '03', title: 'Canopy Stripping & DTM', text: 'Classified LiDAR and photogrammetry filtering to extract pure bare-earth terrain.' },
+  { step: '04', title: 'Signed Surveyor Deliverables', text: 'Civil 3D surfaces, cut/fill volumes, and formal QA/QC accuracy certificates.' }
 ];
 ---
 
-<Layout title="About Us & Founder | IMAGIS Geospatial">
-  <section class="py-24 px-6 max-w-7xl mx-auto space-y-24">
-    <!-- About Story -->
-    <div class="about-hero max-w-3xl mx-auto text-center space-y-4">
-      <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Institutional Heritage</span>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white">Engineering The Ground Reality</h1>
-      <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-        IMAGIS was founded to bridge the divide between theoretical GIS modeling and practical civil engineering. Combining RTK survey engineering with aerial drone remote sensing, we replace estimation with verified ground truth.
-      </p>
-    </div>
+<Layout title="About Us & Leadership | CRD Infratech">
+  <div class="relative z-10 bg-[#FAFAFC] text-[#0F172A] antialiased selection:bg-[#0284C7] selection:text-white min-h-screen">
+    
+    <!-- 1. HERO HEADER -->
+    <section class="relative pt-28 pb-16 px-5 sm:px-8 overflow-hidden border-b border-slate-200/80">
+      <div class="absolute inset-0 bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:28px_28px] opacity-70 pointer-events-none"></div>
+      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[300px] bg-gradient-to-tr from-[#0284C7]/10 via-[#0EA5E9]/10 to-transparent blur-[120px] rounded-full pointer-events-none"></div>
 
-    <!-- Founder Section -->
-    <div class="founder-card rounded-2xl bg-gradient-to-r from-slate-900/80 to-slate-950 border border-cyan-500/30 p-8 md:p-14 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-5 relative">
-        <div class="w-full h-80 rounded-xl overflow-hidden border border-slate-700 shadow-2xl relative">
-          <img 
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
-            alt="Founder & Chief Surveyor" 
-            class="w-full h-full object-cover filter brightness-95" 
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+      <div class="max-w-7xl mx-auto relative z-10 text-center space-y-4">
+        <div class="about-anim inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-[#0284C7] font-mono font-bold">INSTITUTIONAL HERITAGE</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-600">CRD Infratech Geomatics</span>
+        </div>
+
+        <h1 class="about-anim text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#0F172A]">
+          Engineering Spatial Certainty, <br />
+          <span class="bg-gradient-to-r from-[#0284C7] via-[#0284C7] to-[#0369A1] bg-clip-text text-transparent">
+            grounded in reality.
+          </span>
+        </h1>
+
+        <p class="about-anim text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          CRD Infratech bridges the gap between theoretical GIS modeling and practical civil engineering execution. Combining high-order geodetic networks with aerial LiDAR and drone photogrammetry, we replace estimates with verified ground truth.
+        </p>
+
+        <!-- Telemetry Stats Strip -->
+        <div class="about-anim pt-8 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+          {milestones.map((m) => (
+            <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-xs text-center">
+              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#0F172A]">{m.year}</div>
+              <div class="text-xs font-mono font-bold text-[#0284C7] mt-1">{m.label}</div>
+              <p class="text-[11px] text-slate-500 mt-1 leading-snug">{m.sub}</p>
+            </div>
+          ))}
         </div>
       </div>
-      <div class="md:col-span-7 space-y-5">
-        <span class="text-xs uppercase tracking-widest text-cyan-400 font-bold">Leadership & Vision</span>
-        <h2 class="text-3xl font-extrabold text-white">Chief Surveyor & Managing Director</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          "Geospatial engineering is the quiet bedrock of all infrastructure. Whether laying rail tracks across arid terrain or calculating river reservoir capacity, a single centimeter of deviation compounds into millions in project overrun. At IMAGIS, precision is our standard."
-        </p>
-        <div class="pt-4 border-t border-slate-800 flex items-center gap-6">
-          <div>
-            <div class="font-bold text-white text-base">Er. Executive Director</div>
-            <div class="text-xs text-cyan-400">M.Tech Geoinformatics, Licensed Surveyor</div>
+    </section>
+
+    <!-- 2. FOUNDER & LEADERSHIP SECTION -->
+    <section class="py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
+      <div class="founder-card rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-900/5 p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left: Founder Portrait with Engineering HUD Overlay -->
+        <div class="lg:col-span-5 relative">
+          <div class="w-full h-96 sm:h-[420px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-md relative">
+            <img 
+              src="/abhi_img.png" 
+              alt="Abhishek - Founder & Chief Surveyor, CRD Infratech" 
+              class="w-full h-full object-cover object-top filter brightness-95" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+            
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-white">
+              <div class="bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10">
+                CHIEF GEODETIC SURVEYOR
+              </div>
+              <div class="bg-[#0284C7]/90 px-3 py-1.5 rounded-lg font-bold">
+                CRD INFRATECH
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Core Values -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {principles.map((item) => (
-        <div class="principle-box p-8 rounded-xl bg-slate-900/30 border border-slate-800 space-y-3">
-          <h3 class="text-lg font-bold text-white">{item.title}</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+        <!-- Right: Message & Credentials -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0284C7]/10 text-xs font-mono font-bold text-[#0284C7]">
+            LEADERSHIP & VISION
+          </div>
+          
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            "Infrastructure cannot afford guesswork."
+          </h2>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Geospatial engineering is the quiet bedrock of every civil asset. Whether designing an interstate highway, laying solar tracking arrays across undulated terrain, or computing river reservoir siltation, a few centimeters of unchecked vertical error compound into millions of rupees in contractor claims, delayed clearances, and structural risk.
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            At CRD Infratech, our mandate is simple: deliver millimeter-verifiable topographic intelligence that site project managers and CAD design teams can build on with complete confidence.
+          </p>
+
+          <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="font-extrabold text-lg text-[#0F172A]">Abhishek</div>
+              <div class="text-xs font-mono font-semibold text-[#0284C7]">Founder & Chief Survey Engineer</div>
+              <div class="text-[11px] text-slate-500 font-mono mt-0.5">CRD Infratech · Geomatics & Aerial Intelligence</div>
+            </div>
+            
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+              <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+              <span>Based in Maharashtra, India</span>
+            </div>
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
+
+      </div>
+    </section>
+
+    <!-- 3. CORE PRINCIPLES -->
+    <section class="py-16 px-5 sm:px-8 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7]">Our Foundations</span>
+          <h2 class="text-3xl font-extrabold text-[#0F172A] tracking-tight">Engineered Operating Principles</h2>
+          <p class="text-slate-600 text-sm">Every drone flight and geodetic network baseline adheres to standard operating procedures.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {principles.map((item) => (
+            <div class="principle-card p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 hover:border-[#0284C7]/50 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-2xl font-mono font-black text-slate-300 block mb-2">{item.code}</span>
+                <h3 class="text-lg font-bold text-[#0F172A]">{item.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">{item.desc}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-200/60 flex items-center gap-1.5 text-[11px] font-mono text-[#0284C7] font-semibold">
+                <span>✓</span> VERIFIED STANDARD
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INSTRUMENTATION & FIELD FLEET -->
+    <section class="py-20 px-5 sm:px-8 max-w-7xl mx-auto space-y-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#0284C7]">Survey Equipment</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            Our Instrumentation Fleet
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            High precision starts with calibrated instruments. CRD Infratech maintains dual-frequency GNSS networks, type-certified UAV platforms, and computational post-processing infrastructure.
+          </p>
+        </div>
+        <a href="/services" class="text-xs font-mono font-bold text-[#0284C7] hover:underline underline-offset-4 inline-flex items-center gap-1">
+          Explore Technical Services &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {hardwareFleet.map((item) => (
+          <div class="fleet-card p-7 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#0284C7] hover:shadow-md transition-all space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#0284C7]/10 font-bold text-[#0284C7]">
+                {item.category}
+              </span>
+              <span class="text-[11px] font-mono text-slate-500 font-medium">CALIBRATED</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#0F172A]">{item.equipment}</h3>
+            <div class="text-xs font-mono text-slate-500 bg-[#F8FAFC] px-3 py-1.5 rounded-lg border border-slate-200/70 inline-block font-semibold">
+              SPEC: {item.spec}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+              {item.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. QUALITY ASSURANCE PIPELINE -->
+    <section class="py-20 px-5 sm:px-8 bg-[#F8FAFC] border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto space-y-12">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7]">Quality Assurance</span>
+          <h2 class="text-3xl font-extrabold text-[#0F172A] tracking-tight">How We Guarantee Accuracy</h2>
+          <p class="text-slate-600 text-sm">A 4-tier validation framework implemented on every commercial deployment.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {workflowStandards.map((s) => (
+            <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3">
+              <span class="text-2xl font-mono font-black text-[#0284C7]">{s.step}</span>
+              <h4 class="text-base font-bold text-[#0F172A]">{s.title}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT CTA -->
+    <section class="py-20 px-5 sm:px-8 max-w-5xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-mono text-[#0284C7] font-bold shadow-2xs">
+        DISPATCH & COLLABORATION
+      </div>
+      <h3 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+        Connect directly with our Chief Surveyor
+      </h3>
+      <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+        Reach Abhishek and the geomatics engineering team at our Yavatmal Head Office or Nagpur Branch Office for mission feasibility evaluations.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a 
+          href="/contact" 
+          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm transition-all shadow-md shadow-[#0284C7]/20"
+        >
+          Request Survey Proposal
+        </a>
+        <a 
+          href="/projects" 
+          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-semibold text-sm transition-all shadow-2xs"
+        >
+          View Case Studies &rarr;
+        </a>
+      </div>
+    </section>
+
+  </div>
 </Layout>
 
 <script>
@@ -64,20 +282,54 @@ const principles = [
 
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.from('.about-hero', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out' });
-  gsap.from('.founder-card', {
-    scrollTrigger: { trigger: '.founder-card', start: 'top 80%' },
-    scale: 0.96,
-    opacity: 0,
-    duration: 1,
-    ease: 'power3.out'
-  });
-  gsap.from('.principle-box', {
-    scrollTrigger: { trigger: '.principle-box', start: 'top 85%' },
-    y: 30,
-    opacity: 0,
-    stagger: 0.15,
-    duration: 0.8,
-    ease: 'power2.out'
-  });
+  const initAboutAnimations = () => {
+    gsap.from('.about-anim', {
+      y: 28,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.1,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    gsap.from('.founder-card', {
+      scrollTrigger: {
+        trigger: '.founder-card',
+        start: 'top 82%',
+        once: true
+      },
+      y: 35,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+
+    const animateCards = (selector: string) => {
+      const el = document.querySelectorAll(selector);
+      if (!el.length) return;
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el[0],
+          start: 'top 85%',
+          once: true
+        },
+        y: 30,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+    };
+
+    animateCards('.principle-card');
+    animateCards('.fleet-card');
+  };
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initAboutAnimations();
+  } else {
+    document.addEventListener('DOMContentLoaded', initAboutAnimations);
+  }
 </script>

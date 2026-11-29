@@ -14,31 +14,30 @@ const navLinks = [
 <header id="nav-wrapper" class="fixed top-0 left-0 w-full z-50 px-0 transition-none pointer-events-none">
   <div
     id="nav-shell"
-    class="pointer-events-auto mx-auto w-full bg-white/80 backdrop-blur-xl border-b border-black/[0.06] transition-shadow"
+    class="pointer-events-auto mx-auto w-full bg-white/85 backdrop-blur-xl border-b border-slate-200/80 transition-shadow"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <!-- Brand -->
-      <a href="/" class="nav-brand flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-[#1D1D1F] flex items-center justify-center text-white font-bold text-xs tracking-tighter group-hover:bg-[#0066CC] transition-colors shadow-sm">
-          CRD
-        </div>
-        <div class="leading-none">
-          <span class="font-semibold text-[15px] tracking-tight text-[#1D1D1F] block">CRD Infratech</span>
-          <span class="text-[10px] font-medium text-[#6E6E73] block mt-0.5">Geomatics & UAV</span>
-        </div>
+      
+      <!-- Brand Logo Replacement -->
+      <a href="/" class="nav-brand flex items-center group">
+        <img 
+          src="/crd_logo.png" 
+          alt="CRD Infratech" 
+          class="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+        />
       </a>
 
       <!-- Desktop Navigation (Strict Page Routes) -->
-      <nav class="hidden md:flex items-center gap-1 bg-[#F5F5F7]/90 p-1 rounded-full border border-black/[0.05]">
+      <nav class="hidden md:flex items-center gap-1 bg-[#F8FAFC] p-1 rounded-full border border-slate-200/90 shadow-2xs">
         {navLinks.map((link) => {
           const isActive = pathname === link.href;
           return (
             <a
               href={link.href}
-              class={`nav-link relative px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 ${
+              class={`nav-link relative px-4 py-1.5 rounded-full text-xs font-semibold font-mono tracking-tight transition-all duration-200 ${
                 isActive
-                  ? 'bg-white text-[#0066CC] font-semibold shadow-sm'
-                  : 'text-[#1D1D1F]/75 hover:text-[#1D1D1F]'
+                  ? 'bg-white text-[#0284C7] shadow-xs border border-slate-200/60'
+                  : 'text-slate-600 hover:text-[#0F172A]'
               }`}
             >
               {link.name}
@@ -51,64 +50,69 @@ const navLinks = [
       <div class="hidden md:flex items-center">
         <a
           href="/contact"
-          class="nav-cta px-4 py-2 rounded-full text-xs font-semibold bg-[#0066CC] hover:bg-[#0055B3] text-white transition-all shadow-sm shadow-[#0066CC]/20"
+          class="nav-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold font-mono uppercase tracking-wider bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all shadow-md shadow-[#0284C7]/20 hover:shadow-[#0284C7]/35"
         >
-          Book Survey
+          <span>Deploy Mission</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
         </a>
       </div>
 
-      <!-- Unique Mobile Menu Button (4-Node Geospatial Survey Grid -> Crosshair X) -->
+      <!-- Mobile Menu Button (4-Node Geospatial Survey Grid -> Crosshair X) -->
       <button
         id="mobile-toggle"
         type="button"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
-        class="md:hidden relative w-10 h-10 rounded-xl bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/[0.06] flex items-center justify-center text-[#1D1D1F] active:scale-95 transition-transform"
+        class="md:hidden relative w-10 h-10 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-[#0F172A] active:scale-95 transition-transform"
       >
         <div id="grid-icon" class="relative w-4 h-4">
-          <span class="geo-dot dot-tl absolute top-0 left-0 w-1.5 h-1.5 rounded-[2px] bg-[#1D1D1F]"></span>
-          <span class="geo-dot dot-tr absolute top-0 right-0 w-1.5 h-1.5 rounded-[2px] bg-[#0066CC]"></span>
-          <span class="geo-dot dot-bl absolute bottom-0 left-0 w-1.5 h-1.5 rounded-[2px] bg-[#0066CC]"></span>
-          <span class="geo-dot dot-br absolute bottom-0 right-0 w-1.5 h-1.5 rounded-[2px] bg-[#1D1D1F]"></span>
+          <span class="geo-dot dot-tl absolute top-0 left-0 w-1.5 h-1.5 rounded-[2px] bg-[#0F172A]"></span>
+          <span class="geo-dot dot-tr absolute top-0 right-0 w-1.5 h-1.5 rounded-[2px] bg-[#0284C7]"></span>
+          <span class="geo-dot dot-bl absolute bottom-0 left-0 w-1.5 h-1.5 rounded-[2px] bg-[#0284C7]"></span>
+          <span class="geo-dot dot-br absolute bottom-0 right-0 w-1.5 h-1.5 rounded-[2px] bg-[#0F172A]"></span>
           <!-- Crosshair bars revealed on open -->
-          <span class="cross-bar bar-1 absolute top-1/2 left-0 w-full h-[1.8px] bg-[#1D1D1F] rounded-full -translate-y-1/2 scale-x-0"></span>
-          <span class="cross-bar bar-2 absolute top-1/2 left-0 w-full h-[1.8px] bg-[#1D1D1F] rounded-full -translate-y-1/2 scale-x-0"></span>
+          <span class="cross-bar bar-1 absolute top-1/2 left-0 w-full h-[1.8px] bg-[#0F172A] rounded-full -translate-y-1/2 scale-x-0"></span>
+          <span class="cross-bar bar-2 absolute top-1/2 left-0 w-full h-[1.8px] bg-[#0F172A] rounded-full -translate-y-1/2 scale-x-0"></span>
         </div>
       </button>
+
     </div>
   </div>
 
   <!-- GSAP Animated Mobile Drawer -->
   <div
     id="mobile-drawer"
-    class="pointer-events-auto md:hidden mx-4 mt-2 rounded-3xl bg-white/95 backdrop-blur-2xl border border-black/[0.08] shadow-2xl shadow-black/10 overflow-hidden hidden"
+    class="pointer-events-auto md:hidden mx-4 mt-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-xl shadow-slate-900/10 overflow-hidden hidden"
   >
     <div class="p-5 space-y-1.5">
-      <div class="px-3 pb-2 text-[10px] font-mono uppercase tracking-widest text-[#6E6E73] border-b border-black/[0.05]">
-        Navigation
+      <div class="px-3 pb-2 text-[10px] font-mono uppercase tracking-widest text-[#0284C7] font-bold border-b border-slate-100 flex items-center justify-between">
+        <span>Site Navigation</span>
+        <span class="text-[9px] text-slate-400">CRD // V1.0</span>
       </div>
       {navLinks.map((link, idx) => {
         const isActive = pathname === link.href;
         return (
           <a
             href={link.href}
-            class={`drawer-item flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-medium transition-colors ${
+            class={`drawer-item flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
               isActive
-                ? 'bg-[#0066CC]/10 text-[#0066CC] font-semibold'
-                : 'text-[#1D1D1F] hover:bg-[#F5F5F7]'
+                ? 'bg-[#0284C7]/10 text-[#0284C7] font-bold'
+                : 'text-[#0F172A] hover:bg-[#F8FAFC]'
             }`}
           >
             <span>{link.name}</span>
-            <span class="text-[10px] font-mono text-[#6E6E73]">0{idx + 1}</span>
+            <span class="text-[10px] font-mono text-slate-400">0{idx + 1}</span>
           </a>
         );
       })}
       <div class="pt-3 drawer-item">
         <a
           href="/contact"
-          class="block w-full text-center py-3 rounded-2xl text-xs font-semibold uppercase tracking-wider bg-[#0066CC] hover:bg-[#0055B3] text-white shadow-sm"
+          class="block w-full text-center py-3 rounded-xl text-xs font-semibold font-mono uppercase tracking-wider bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-md shadow-[#0284C7]/20"
         >
-          Book a Site Survey
+          Book a Site Survey &rarr;
         </a>
       </div>
     </div>
@@ -129,31 +133,33 @@ const navLinks = [
     // 1. Staggered Entrance Animation
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.nav-brand', { x: -18, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' })
-      .from('.nav-link', { y: -12, opacity: 0, stagger: 0.06, duration: 0.5, clearProps: 'transform,opacity' }, '-=0.35')
-      .from('.nav-cta', { scale: 0.9, opacity: 0, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.3');
+      .from('.nav-link', { y: -12, opacity: 0, stagger: 0.05, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.35')
+      .from('.nav-cta', { scale: 0.92, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.3');
 
-    // 2. GSAP Scroll Morph: Full-Width Bar -> Floating Apple-Style Pill
+    // 2. GSAP Scroll Morph: Smooth pill transition without body gap
     let isFloating = false;
     const handleScroll = () => {
-      const scrolled = window.scrollY > 40;
+      const scrolled = window.scrollY > 30;
       if (scrolled && !isFloating) {
         isFloating = true;
-        gsap.to(wrapper, { paddingTop: 12, paddingLeft: 16, paddingRight: 16, duration: 0.4, ease: 'power3.out' });
+        gsap.to(wrapper, { paddingTop: 12, paddingLeft: 16, paddingRight: 16, duration: 0.35, ease: 'power3.out' });
         gsap.to(shell, {
-          maxWidth: '64rem',
-          borderRadius: 9999,
-          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.08)',
-          duration: 0.4,
+          maxWidth: '68rem',
+          borderRadius: 20,
+          border: '1px solid rgba(226, 232, 240, 0.95)',
+          boxShadow: '0 10px 30px -8px rgba(15, 23, 42, 0.08)',
+          duration: 0.35,
           ease: 'power3.out'
         });
       } else if (!scrolled && isFloating) {
         isFloating = false;
-        gsap.to(wrapper, { paddingTop: 0, paddingLeft: 0, paddingRight: 0, duration: 0.35, ease: 'power3.out' });
+        gsap.to(wrapper, { paddingTop: 0, paddingLeft: 0, paddingRight: 0, duration: 0.3, ease: 'power3.out' });
         gsap.to(shell, {
           maxWidth: '100%',
           borderRadius: 0,
+          borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
           boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
-          duration: 0.35,
+          duration: 0.3,
           ease: 'power3.out'
         });
       }
@@ -179,25 +185,25 @@ const navLinks = [
         // Animate drawer & stagger links
         gsap.fromTo(
           drawer,
-          { opacity: 0, y: -14, scale: 0.97 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' }
+          { opacity: 0, y: -12, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power3.out' }
         );
         gsap.fromTo(
           '.drawer-item',
-          { x: -12, opacity: 0 },
-          { x: 0, opacity: 1, stagger: 0.05, duration: 0.3, delay: 0.08, ease: 'power2.out' }
+          { x: -10, opacity: 0 },
+          { x: 0, opacity: 1, stagger: 0.04, duration: 0.25, delay: 0.06, ease: 'power2.out' }
         );
       } else if (drawer) {
         // Morph X back to 4-node geospatial grid
-        gsap.to('#grid-icon', { rotation: 0, duration: 0.4, ease: 'power3.out' });
+        gsap.to('#grid-icon', { rotation: 0, duration: 0.35, ease: 'power3.out' });
         gsap.to('.bar-1, .bar-2', { scaleX: 0, rotation: 0, duration: 0.2 });
-        gsap.to('.geo-dot', { scale: 1, opacity: 1, duration: 0.3, delay: 0.12, stagger: 0.03, ease: 'back.out(2)' });
+        gsap.to('.geo-dot', { scale: 1, opacity: 1, duration: 0.3, delay: 0.1, stagger: 0.03, ease: 'back.out(2)' });
 
         gsap.to(drawer, {
           opacity: 0,
-          y: -10,
+          y: -8,
           scale: 0.98,
-          duration: 0.25,
+          duration: 0.2,
           ease: 'power2.in',
           onComplete: () => drawer.classList.add('hidden')
         });

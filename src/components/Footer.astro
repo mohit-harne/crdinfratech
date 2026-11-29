@@ -1,57 +1,108 @@
 ---
 const currentYear = new Date().getFullYear();
 ---
-<footer class="relative z-10 bg-slate-950/80 border-t border-slate-800 text-slate-400 pt-16 pb-10">
-  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-    <div>
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-8 h-8 rounded bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-black text-white text-sm">
-          ABK
-        </div>
-        <span class="font-bold text-lg text-white">ABHISHEK</span>
-      </div>
-      <p class="text-sm leading-relaxed text-slate-400 mb-6">
-        Precision engineering geospatial solutions. Delivering high-resolution DTM/DSM terrain models, airborne LiDAR, orthomosaic surveys, and millimeter-accurate DGPS control networks.
-      </p>
-    </div>
 
-    <div>
-      <h3 class="text-white text-xs font-bold tracking-widest uppercase mb-4 text-cyan-400">Core Capabilities</h3>
-      <ul class="space-y-2 text-sm">
-        <li><a href="/services" class="hover:text-cyan-400 transition-colors">DGPS Geodetic Control</a></li>
-        <li><a href="/services" class="hover:text-cyan-400 transition-colors">UAV Drone Mapping</a></li>
-        <li><a href="/services" class="hover:text-cyan-400 transition-colors">Orthomosaic Generation</a></li>
-        <li><a href="/services" class="hover:text-cyan-400 transition-colors">DTM & DSM Extraction</a></li>
-        <li><a href="/services" class="hover:text-cyan-400 transition-colors">Bathymetry & Hydrographic</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h3 class="text-white text-xs font-bold tracking-widest uppercase mb-4 text-cyan-400">Quick Links</h3>
-      <ul class="space-y-2 text-sm">
-        <li><a href="/about" class="hover:text-cyan-400 transition-colors">About ABK</a></li>
-        <li><a href="/projects" class="hover:text-cyan-400 transition-colors">Featured Projects</a></li>
-        <li><a href="/contact" class="hover:text-cyan-400 transition-colors">GIS Project Inquiry</a></li>
-        <li><a href="/contact" class="hover:text-cyan-400 transition-colors">Request Accuracy Report</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h3 class="text-white text-xs font-bold tracking-widest uppercase mb-4 text-cyan-400">Headquarters</h3>
-      <p class="text-sm leading-relaxed mb-3">
-        Geodetic Operations Division, Trade & Industrial Center, Maharashtra, India.
-      </p>
-      <p class="text-sm text-slate-300">Email: <span class="text-cyan-400">contact@abhishekgeospatial.com</span></p>
-      <p class="text-sm text-slate-300">Phone: <span class="text-cyan-400">+91 94231 45067</span></p>
-    </div>
+<footer class="relative z-10 bg-white border-t border-slate-200/90 text-slate-600 pt-16 pb-12 antialiased overflow-hidden">
+  
+  <!-- Subtle Watermark Background of CRD Logo (Centered, responsive & contained) -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-0">
+    <img 
+      src="/crd_logo.png" 
+      alt="" 
+      aria-hidden="true" 
+      class="w-[280px] sm:w-[480px] md:w-[620px] max-w-none opacity-[0.045] filter grayscale object-contain" 
+    />
   </div>
 
-  <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500">
-    <p>&copy; {currentYear} ABHISHEK Geospatial Solutions. All Rights Reserved.</p>
-    <div class="flex gap-6 mt-4 md:mt-0">
-      <a href="#" class="hover:text-slate-400">Privacy Policy</a>
-      <a href="#" class="hover:text-slate-400">Terms of Service</a>
-      <a href="#" class="hover:text-slate-400">Geodetic Accreditations</a>
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+    
+    <!-- Top Row: Brand Info -->
+    <div class="space-y-4 max-w-xl">
+      <a href="/" class="inline-block group">
+        <img 
+          src="/crd_logo.png" 
+          alt="CRD Infratech" 
+          class="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+        />
+      </a>
+
+      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        Precision aerial remote sensing, DGPS geodetic control networks, and high-density LiDAR terrain models engineered strictly for civil infrastructure and worksite intelligence.
+      </p>
+
+      <div class="pt-1 flex items-center gap-2 text-[11px] font-mono text-slate-500">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>DGCA & Survey of India Datum Compliant</span>
+      </div>
+    </div>
+
+    <!-- Main Links & Info Grid: 2-column balanced grid on mobile, 12-column on desktop -->
+    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
+      
+      <!-- Core Capabilities (Left col on mobile) -->
+      <div class="col-span-1 lg:col-span-3 space-y-3">
+        <h3 class="text-xs font-mono font-bold tracking-wider uppercase text-[#0284C7]">Capabilities</h3>
+        <ul class="space-y-2 text-xs sm:text-sm">
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Drone LiDAR & Topo</a></li>
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">DGPS Geodetic Networks</a></li>
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Orthomosaic Mapping</a></li>
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">DTM / DSM Volumetrics</a></li>
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Highway Corridor Topo</a></li>
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Utility Mapping (GPR)</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links (Right col on mobile) -->
+      <div class="col-span-1 lg:col-span-3 space-y-3">
+        <h3 class="text-xs font-mono font-bold tracking-wider uppercase text-[#0284C7]">Platform</h3>
+        <ul class="space-y-2 text-xs sm:text-sm">
+          <li><a href="/about" class="text-slate-600 hover:text-[#0284C7] transition-colors">About CRD</a></li>
+          <li><a href="/projects" class="text-slate-600 hover:text-[#0284C7] transition-colors">Project Portfolio</a></li>
+          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Technical Deliverables</a></li>
+          <li><a href="/contact" class="text-slate-600 hover:text-[#0284C7] transition-colors">Transmit Mission Brief</a></li>
+          <li><a href="/contact" class="text-slate-600 hover:text-[#0284C7] transition-colors">Request Survey RFP</a></li>
+        </ul>
+      </div>
+
+      <!-- Operations & Offices: Full width 2-column cards on mobile, 6 cols on desktop -->
+      <div class="col-span-2 lg:col-span-6 space-y-4">
+        <h3 class="text-xs font-mono font-bold tracking-wider uppercase text-[#0284C7]">Operations & Dispatch</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed text-slate-600">
+          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+            <span class="font-mono text-[10px] font-bold text-slate-500 uppercase block mb-1">Head Office</span>
+            <p class="font-medium text-slate-800">Basweshwar Nagar, Darwha Road, Yavatmal, Maharashtra</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
+            <span class="font-mono text-[10px] font-bold text-slate-500 uppercase block mb-1">Branch Office</span>
+            <p class="font-medium text-slate-800">Plot No.43, Manish Nagar, Nagpur, Maharashtra</p>
+          </div>
+        </div>
+
+        <div class="pt-1 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono">
+          <p>
+            <span class="text-slate-400">Email:</span> 
+            <a href="mailto:crdinfratech1@gmail.com" class="text-[#0284C7] font-semibold hover:underline">crdinfratech1@gmail.com</a>
+          </p>
+          <p>
+            <span class="text-slate-400">Direct:</span> 
+            <a href="tel:+917721048821" class="text-[#0284C7] font-semibold hover:underline">+91 77210 48821</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bottom Legal & Telemetry -->
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+    <p>&copy; {currentYear} CRD Infratech. All Rights Reserved.</p>
+    <div class="flex flex-wrap items-center gap-6">
+      <a href="#" class="hover:text-slate-900 transition-colors">Privacy Policy</a>
+      <a href="#" class="hover:text-slate-900 transition-colors">Terms of Dispatch</a>
+      <a href="#" class="hover:text-slate-900 transition-colors">Geodetic Accreditations</a>
     </div>
   </div>
 </footer>
