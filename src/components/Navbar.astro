@@ -3,58 +3,175 @@
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navLinks = [
-  { name: 'Home', href: '/' },
-  { name: 'Services', href: '/services' },
-  { name: 'Projects', href: '/projects' },
-  { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' }
+  { name: 'Home', href: '/', menu: null },
+  { name: 'Services', href: '/services', menu: 'services' },
+  { name: 'Projects', href: '/projects', menu: 'projects' },
+  { name: 'About', href: '/about', menu: null },
+  { name: 'Contact', href: '/contact', menu: null }
+];
+
+const servicePanelItems = [
+  {
+    code: 'HYD-01',
+    title: 'Hydrological Studies & Peak Discharge',
+    meta: 'HEC-HMS · Up to 500-Yr Return',
+    href: '/services#hydrology'
+  },
+  {
+    code: 'HYD-02',
+    title: 'Red Line & Blue Line Survey',
+    meta: 'UAV Topo + Cadastral Gat Overlay',
+    href: '/services#floodline'
+  },
+  {
+    code: 'HYD-03',
+    title: 'Emergency Action Plan (EAP)',
+    meta: 'HEC-RAS 2D · Dam Safety Act (CWC)',
+    href: '/services#eap'
+  },
+  {
+    code: 'HYD-04',
+    title: 'Dam Backwater & Submergence',
+    meta: 'FRL / MWL · Village Impact GIS',
+    href: '/services#backwater'
+  }
+];
+
+const projectPanelItems = [
+  {
+    code: 'SEC-01',
+    title: 'River Basins & Irrigation Dams',
+    meta: '85+ Catchments · CWC & WRD',
+    href: '/projects'
+  },
+  {
+    code: 'SEC-02',
+    title: 'Highway & Railway Corridors',
+    meta: 'NHAI / MoRTH · UAV + Total Station',
+    href: '/projects'
+  },
+  {
+    code: 'SEC-03',
+    title: 'Drone LiDAR & Bare-Earth DTM',
+    meta: 'GSD ≤ 1.2 cm/px · ASPRS Class 2',
+    href: '/projects'
+  },
+  {
+    code: 'SEC-04',
+    title: 'Subsurface GPR & 3D BIM Twins',
+    meta: 'ASCE 38-02 · LOD 400 Deliverables',
+    href: '/projects'
+  }
 ];
 ---
 
-<header id="nav-wrapper" class="fixed top-0 left-0 w-full z-50 px-0 transition-none pointer-events-none">
+<!-- Full-page dim overlay when desktop mega-panel or mobile drawer is open -->
+<div
+  id="nav-overlay"
+  data-navigation-overlay
+  class="fixed inset-0 z-40 bg-[#141412]/35 backdrop-blur-[3px] opacity-0 pointer-events-none"
+  aria-hidden="true"
+></div>
+
+<header
+  id="nav-wrapper"
+  data-nav-content
+  class="fixed top-0 left-0 w-full z-50 px-0 pt-0 pointer-events-none"
+>
   <div
     id="nav-shell"
-    class="pointer-events-auto mx-auto w-full bg-white/85 backdrop-blur-xl border-b border-slate-200/80 transition-shadow"
+    class="pointer-events-auto mx-auto w-full bg-[#F6F5F1]/90 backdrop-blur-xl border-b border-[#141412]/14 text-[#141412] overflow-hidden will-change-[max-width,border-radius,box-shadow]"
   >
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Brand Logo Replacement -->
-      <a href="/" class="nav-brand flex items-center group">
-        <img 
-          src="/crd_logo.png" 
-          alt="CRD Infratech" 
-          class="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+    <!-- TOP BAR ROW -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-7 h-16 flex items-center justify-between gap-4">
+
+      <!-- Brand Logo + Live Status -->
+      <a href="/" data-menu-close class="nav-brand flex items-center gap-3 group shrink-0">
+        <img
+          src="/crd_logo.png"
+          alt="CRD Infratech"
+          class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
         />
+        <span class="hidden xl:inline-flex items-center gap-1.5 pl-3 border-l border-[#141412]/15 text-[10px] font-mono uppercase tracking-[0.16em] text-[#5A5852]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          Geomatics · IND
+        </span>
       </a>
 
-      <!-- Desktop Navigation (Strict Page Routes) -->
-      <nav class="hidden md:flex items-center gap-1 bg-[#F8FAFC] p-1 rounded-full border border-slate-200/90 shadow-2xs">
+      <!-- Desktop Navigation -->
+      <nav
+        aria-label="Primary Navigation"
+        class="hidden md:flex items-center gap-1 bg-[#ECEAE4]/90 p-1 rounded-full border border-[#141412]/12"
+      >
         {navLinks.map((link) => {
           const isActive = pathname === link.href;
+          const hasMenu = Boolean(link.menu);
           return (
             <a
               href={link.href}
-              class={`nav-link relative px-4 py-1.5 rounded-full text-xs font-semibold font-mono tracking-tight transition-all duration-200 ${
+              data-menu={link.menu || undefined}
+              data-menu-close={!hasMenu ? 'true' : undefined}
+              aria-haspopup={hasMenu ? 'true' : undefined}
+              aria-expanded={hasMenu ? 'false' : undefined}
+              class={`nav-link group relative inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono font-semibold tracking-tight transition-colors duration-200 ${
                 isActive
-                  ? 'bg-white text-[#0284C7] shadow-xs border border-slate-200/60'
-                  : 'text-slate-600 hover:text-[#0F172A]'
+                  ? 'bg-[#F6F5F1] text-[#0052B4] border border-[#141412]/12 shadow-[0_1px_2px_rgba(20,20,18,0.06)]'
+                  : 'text-[#5A5852] hover:text-[#141412] border border-transparent'
               }`}
             >
-              {link.name}
+              <!-- Kinetic roll text (108.supply style) -->
+              <span class="relative block h-4 overflow-hidden leading-4">
+                <span class="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+                  {link.name}
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="block transition-transform duration-300 ease-out group-hover:-translate-y-full text-[#0052B4]"
+                >
+                  {link.name}
+                </span>
+              </span>
+
+              {hasMenu && (
+                <svg
+                  class="nav-chevron w-3 h-3 text-[#78756E] transition-transform duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+                </svg>
+              )}
             </a>
           );
         })}
       </nav>
 
       <!-- Desktop CTA -->
-      <div class="hidden md:flex items-center">
+      <div class="hidden md:flex items-center shrink-0">
         <a
           href="/contact"
-          class="nav-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold font-mono uppercase tracking-wider bg-[#0284C7] hover:bg-[#0369A1] text-white transition-all shadow-md shadow-[#0284C7]/20 hover:shadow-[#0284C7]/35"
+          data-menu-close
+          class="nav-cta group inline-flex items-center gap-2 px-4 py-2 rounded-full text-[11px] font-semibold font-mono uppercase tracking-[0.12em] bg-[#141412] hover:bg-[#0052B4] text-[#F6F5F1] transition-colors duration-300 shadow-[0_6px_18px_rgba(20,20,18,0.14)]"
         >
-          <span>Deploy Mission</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          <span class="relative block h-4 overflow-hidden leading-4">
+            <span class="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+              Deploy Mission
+            </span>
+            <span
+              aria-hidden="true"
+              class="block transition-transform duration-300 ease-out group-hover:-translate-y-full"
+            >
+              Deploy Mission
+            </span>
+          </span>
+          <svg
+            class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </a>
       </div>
@@ -62,153 +179,508 @@ const navLinks = [
       <!-- Mobile Menu Button (4-Node Geospatial Survey Grid -> Crosshair X) -->
       <button
         id="mobile-toggle"
+        data-mobile-menu-toggle
         type="button"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
-        class="md:hidden relative w-10 h-10 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-[#0F172A] active:scale-95 transition-transform"
+        class="md:hidden relative h-10 px-3 rounded-full bg-[#ECEAE4] hover:bg-[#E3E0D8] border border-[#141412]/14 flex items-center gap-2.5 text-[#141412] active:scale-95 transition-all"
       >
-        <div id="grid-icon" class="relative w-4 h-4">
-          <span class="geo-dot dot-tl absolute top-0 left-0 w-1.5 h-1.5 rounded-[2px] bg-[#0F172A]"></span>
-          <span class="geo-dot dot-tr absolute top-0 right-0 w-1.5 h-1.5 rounded-[2px] bg-[#0284C7]"></span>
-          <span class="geo-dot dot-bl absolute bottom-0 left-0 w-1.5 h-1.5 rounded-[2px] bg-[#0284C7]"></span>
-          <span class="geo-dot dot-br absolute bottom-0 right-0 w-1.5 h-1.5 rounded-[2px] bg-[#0F172A]"></span>
+        <span id="mobile-toggle-label" class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em]">
+          Menu
+        </span>
+        <div id="grid-icon" class="relative w-3.5 h-3.5">
+          <span class="geo-dot dot-tl absolute top-0 left-0 w-[5px] h-[5px] rounded-[1px] bg-[#141412]"></span>
+          <span class="geo-dot dot-tr absolute top-0 right-0 w-[5px] h-[5px] rounded-[1px] bg-[#0052B4]"></span>
+          <span class="geo-dot dot-bl absolute bottom-0 left-0 w-[5px] h-[5px] rounded-[1px] bg-[#0052B4]"></span>
+          <span class="geo-dot dot-br absolute bottom-0 right-0 w-[5px] h-[5px] rounded-[1px] bg-[#141412]"></span>
           <!-- Crosshair bars revealed on open -->
-          <span class="cross-bar bar-1 absolute top-1/2 left-0 w-full h-[1.8px] bg-[#0F172A] rounded-full -translate-y-1/2 scale-x-0"></span>
-          <span class="cross-bar bar-2 absolute top-1/2 left-0 w-full h-[1.8px] bg-[#0F172A] rounded-full -translate-y-1/2 scale-x-0"></span>
+          <span class="cross-bar bar-1 absolute top-1/2 left-0 w-full h-[1.7px] bg-[#141412] rounded-full -translate-y-1/2 scale-x-0"></span>
+          <span class="cross-bar bar-2 absolute top-1/2 left-0 w-full h-[1.7px] bg-[#141412] rounded-full -translate-y-1/2 scale-x-0"></span>
         </div>
       </button>
 
     </div>
-  </div>
 
-  <!-- GSAP Animated Mobile Drawer -->
-  <div
-    id="mobile-drawer"
-    class="pointer-events-auto md:hidden mx-4 mt-2 rounded-2xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-xl shadow-slate-900/10 overflow-hidden hidden"
-  >
-    <div class="p-5 space-y-1.5">
-      <div class="px-3 pb-2 text-[10px] font-mono uppercase tracking-widest text-[#0284C7] font-bold border-b border-slate-100 flex items-center justify-between">
-        <span>Site Navigation</span>
-        <span class="text-[9px] text-slate-400">CRD // V1.0</span>
+    <!-- DESKTOP MAGIC PANELS CONTAINER (108.supply expanding dropdown inside unified shell) -->
+    <div
+      id="nav-panels"
+      data-nav-panels
+      class="hidden md:block relative h-0 overflow-hidden border-t border-transparent"
+    >
+      <!-- PANEL 1: SERVICES -->
+      <div
+        data-panel="services"
+        class="nav-panel absolute top-0 left-0 w-full opacity-0 pointer-events-none"
+      >
+        <div class="max-w-7xl mx-auto px-7 py-7 grid grid-cols-12 gap-6">
+          <!-- Left editorial callout -->
+          <div class="col-span-4 pr-6 border-r border-[#141412]/12 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-[#0052B4]">
+                [ 01 ] Core Practice
+              </div>
+              <h3 class="text-xl font-extrabold tracking-tight text-[#141412] leading-snug">
+                Hydrology, Flood Mapping & Geomatics
+              </h3>
+              <p class="text-xs text-[#5A5852] leading-relaxed">
+                Survey of India datum-linked field acquisition engineered for CWC, WRD, and NHAI statutory approvals.
+              </p>
+            </div>
+            <a
+              href="/services"
+              class="mt-6 inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#141412] hover:text-[#0052B4] transition-colors"
+            >
+              <span>All Technical Disciplines</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Right 2x2 discipline grid -->
+          <div class="col-span-8 grid grid-cols-2 gap-3">
+            {servicePanelItems.map((item) => (
+              <a
+                href={item.href}
+                class="panel-item group p-4 rounded-xl bg-[#ECEAE4]/70 hover:bg-[#E3E0D8] border border-[#141412]/10 hover:border-[#0052B4]/45 transition-all duration-200 flex flex-col justify-between gap-2"
+              >
+                <div class="flex items-center justify-between text-[10px] font-mono">
+                  <span class="font-bold text-[#0052B4]">[{item.code}]</span>
+                  <span class="text-[#78756E] group-hover:text-[#141412] transition-colors">&rarr;</span>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-[#141412] group-hover:text-[#0052B4] transition-colors">
+                    {item.title}
+                  </div>
+                  <div class="text-[11px] font-mono text-[#5A5852] mt-1">{item.meta}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
-      {navLinks.map((link, idx) => {
-        const isActive = pathname === link.href;
-        return (
-          <a
-            href={link.href}
-            class={`drawer-item flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-colors ${
-              isActive
-                ? 'bg-[#0284C7]/10 text-[#0284C7] font-bold'
-                : 'text-[#0F172A] hover:bg-[#F8FAFC]'
-            }`}
-          >
-            <span>{link.name}</span>
-            <span class="text-[10px] font-mono text-slate-400">0{idx + 1}</span>
-          </a>
-        );
-      })}
-      <div class="pt-3 drawer-item">
-        <a
-          href="/contact"
-          class="block w-full text-center py-3 rounded-xl text-xs font-semibold font-mono uppercase tracking-wider bg-[#0284C7] hover:bg-[#0369A1] text-white shadow-md shadow-[#0284C7]/20"
-        >
-          Book a Site Survey &rarr;
-        </a>
+
+      <!-- PANEL 2: PROJECTS -->
+      <div
+        data-panel="projects"
+        class="nav-panel absolute top-0 left-0 w-full opacity-0 pointer-events-none"
+      >
+        <div class="max-w-7xl mx-auto px-7 py-7 grid grid-cols-12 gap-6">
+          <!-- Left editorial callout -->
+          <div class="col-span-4 pr-6 border-r border-[#141412]/12 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-[#0052B4]">
+                [ 02 ] Field Portfolio
+              </div>
+              <h3 class="text-xl font-extrabold tracking-tight text-[#141412] leading-snug">
+                Executed Basins, Corridors & Digital Twins
+              </h3>
+              <p class="text-xs text-[#5A5852] leading-relaxed">
+                1,200+ km of river cross-sections and multi-discipline infrastructure dossiers delivered at ±1.2 cm RMS accuracy.
+              </p>
+            </div>
+            <a
+              href="/projects"
+              class="mt-6 inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#141412] hover:text-[#0052B4] transition-colors"
+            >
+              <span>Browse Full Archive</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Right 2x2 sector grid -->
+          <div class="col-span-8 grid grid-cols-2 gap-3">
+            {projectPanelItems.map((item) => (
+              <a
+                href={item.href}
+                class="panel-item group p-4 rounded-xl bg-[#ECEAE4]/70 hover:bg-[#E3E0D8] border border-[#141412]/10 hover:border-[#0052B4]/45 transition-all duration-200 flex flex-col justify-between gap-2"
+              >
+                <div class="flex items-center justify-between text-[10px] font-mono">
+                  <span class="font-bold text-[#0052B4]">[{item.code}]</span>
+                  <span class="text-[#78756E] group-hover:text-[#141412] transition-colors">&rarr;</span>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-[#141412] group-hover:text-[#0052B4] transition-colors">
+                    {item.title}
+                  </div>
+                  <div class="text-[11px] font-mono text-[#5A5852] mt-1">{item.meta}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- MOBILE EXPANDING MENU (unified inside #nav-shell, 108.supply style) -->
+    <div
+      id="mobile-drawer"
+      data-mobile-menu
+      class="md:hidden h-0 overflow-hidden border-t border-transparent"
+    >
+      <div class="px-5 pt-4 pb-6 space-y-1.5 bg-[#F6F5F1]">
+        <div class="px-2 pb-2.5 text-[10px] font-mono uppercase tracking-[0.18em] text-[#5A5852] font-semibold border-b border-[#141412]/12 flex items-center justify-between">
+          <span>[ 00 ] Index</span>
+          <span class="text-[#0052B4]">CRD // GEOMATICS</span>
+        </div>
+
+        <div class="pt-1 space-y-1">
+          {navLinks.map((link, idx) => {
+            const isActive = pathname === link.href;
+            return (
+              <a
+                href={link.href}
+                class={`drawer-item flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[#E3E0D8] text-[#0052B4] border border-[#141412]/12'
+                    : 'text-[#141412] hover:bg-[#ECEAE4]'
+                }`}
+              >
+                <span>{link.name}</span>
+                <span class="text-[11px] font-mono text-[#78756E]">0{idx + 1}</span>
+              </a>
+            );
+          })}
+        </div>
+
+        <div class="pt-3 mt-2 border-t border-[#141412]/12 drawer-item">
+          <a
+            href="/contact"
+            class="flex items-center justify-center gap-2 w-full py-3.5 rounded-full text-xs font-semibold font-mono uppercase tracking-[0.14em] bg-[#141412] hover:bg-[#0052B4] text-[#F6F5F1] transition-colors shadow-sm"
+          >
+            <span>Book a Site Survey</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </header>
+
+<style>
+  /* Active trigger chevron rotation when panel is open */
+  .nav-link.is-menu-open {
+    background-color: #F6F5F1;
+    color: #0052B4;
+    border-color: rgba(20, 20, 18, 0.14);
+  }
+  .nav-link.is-menu-open .nav-chevron {
+    transform: rotate(180deg);
+    color: #0052B4;
+  }
+</style>
 
 <script>
   import { gsap } from 'gsap';
 
+  let cleanupNavbar: (() => void) | null = null;
+
   const initNavbar = () => {
+    cleanupNavbar?.();
+
     const wrapper = document.getElementById('nav-wrapper');
     const shell = document.getElementById('nav-shell');
+    const overlay = document.getElementById('nav-overlay');
+    const panelsWrap = document.getElementById('nav-panels');
     const toggleBtn = document.getElementById('mobile-toggle');
+    const toggleLabel = document.getElementById('mobile-toggle-label');
     const drawer = document.getElementById('mobile-drawer');
 
-    if (!wrapper || !shell) return;
+    if (!wrapper || !shell || !overlay || !panelsWrap) return;
 
-    // 1. Staggered Entrance Animation
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.nav-brand', { x: -18, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' })
-      .from('.nav-link', { y: -12, opacity: 0, stagger: 0.05, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.35')
-      .from('.nav-cta', { scale: 0.92, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.3');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktopQuery = window.matchMedia('(min-width: 768px)');
+    const ac = new AbortController();
+    const { signal } = ac;
 
-    // 2. GSAP Scroll Morph: Smooth pill transition without body gap
+    // ───────────────── 1. ENTRANCE STAGGER ─────────────────
+    if (!reduceMotion) {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.nav-brand', { x: -14, opacity: 0, duration: 0.55, clearProps: 'transform,opacity' })
+        .from('.nav-link', { y: -10, opacity: 0, stagger: 0.045, duration: 0.45, clearProps: 'transform,opacity' }, '-=0.35')
+        .from('.nav-cta', { scale: 0.94, opacity: 0, duration: 0.4, clearProps: 'transform,opacity' }, '-=0.3');
+    }
+
+    // ───────────────── 2. FLOATING ARCHITECTURAL PILL ON SCROLL ─────────────────
     let isFloating = false;
-    const handleScroll = () => {
-      const scrolled = window.scrollY > 30;
-      if (scrolled && !isFloating) {
-        isFloating = true;
-        gsap.to(wrapper, { paddingTop: 12, paddingLeft: 16, paddingRight: 16, duration: 0.35, ease: 'power3.out' });
-        gsap.to(shell, {
-          maxWidth: '68rem',
-          borderRadius: 20,
-          border: '1px solid rgba(226, 232, 240, 0.95)',
-          boxShadow: '0 10px 30px -8px rgba(15, 23, 42, 0.08)',
-          duration: 0.35,
+    const applyShellState = (floating: boolean, immediate = false) => {
+      const dur = immediate || reduceMotion ? 0 : 0.35;
+      if (floating) {
+        gsap.to(wrapper, {
+          paddingTop: 12,
+          paddingLeft: 16,
+          paddingRight: 16,
+          duration: dur,
           ease: 'power3.out'
         });
-      } else if (!scrolled && isFloating) {
-        isFloating = false;
-        gsap.to(wrapper, { paddingTop: 0, paddingLeft: 0, paddingRight: 0, duration: 0.3, ease: 'power3.out' });
+        gsap.to(shell, {
+          maxWidth: '72rem',
+          borderRadius: 18,
+          borderColor: 'rgba(20, 20, 18, 0.16)',
+          borderWidth: 1,
+          boxShadow: '0 14px 36px -10px rgba(20, 20, 18, 0.14)',
+          duration: dur,
+          ease: 'power3.out'
+        });
+      } else {
+        gsap.to(wrapper, {
+          paddingTop: 0,
+          paddingLeft: 0,
+          paddingRight: 0,
+          duration: dur,
+          ease: 'power3.out'
+        });
         gsap.to(shell, {
           maxWidth: '100%',
           borderRadius: 0,
-          borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
+          borderTopWidth: 0,
+          borderLeftWidth: 0,
+          borderRightWidth: 0,
+          borderBottomWidth: 1,
+          borderColor: 'rgba(20, 20, 18, 0.14)',
           boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
-          duration: 0.3,
+          duration: dur,
           ease: 'power3.out'
         });
       }
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
 
-    // 3. Unique Mobile Icon + Drawer GSAP Toggle
-    let isOpen = false;
-    toggleBtn?.addEventListener('click', () => {
-      isOpen = !isOpen;
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    const handleScroll = () => {
+      const shouldFloat = window.scrollY > 30;
+      if (shouldFloat !== isFloating) {
+        isFloating = shouldFloat;
+        applyShellState(isFloating);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true, signal });
+    isFloating = window.scrollY > 30;
+    applyShellState(isFloating, true);
 
-      if (isOpen && drawer) {
-        drawer.classList.remove('hidden');
+    // ───────────────── 3. DESKTOP MAGIC NAVIGATION (108.supply behavior) ─────────────────
+    const triggers = Array.from(wrapper.querySelectorAll<HTMLElement>('[data-menu]'));
+    const closeTriggers = Array.from(wrapper.querySelectorAll<HTMLElement>('[data-menu-close]'));
+    const panels = Array.from(panelsWrap.querySelectorAll<HTMLElement>('[data-panel]'));
 
-        // Morph 4-node grid into rotated X crosshair
-        gsap.to('#grid-icon', { rotation: 90, duration: 0.4, ease: 'back.out(1.7)' });
-        gsap.to('.geo-dot', { scale: 0, opacity: 0, duration: 0.2, stagger: 0.03 });
-        gsap.to('.bar-1', { scaleX: 1, rotation: 45, duration: 0.35, delay: 0.1, ease: 'power3.out' });
-        gsap.to('.bar-2', { scaleX: 1, rotation: -45, duration: 0.35, delay: 0.1, ease: 'power3.out' });
+    let activeMenu: string | null = null;
+    let closeTimer: number | null = null;
 
-        // Animate drawer & stagger links
-        gsap.fromTo(
-          drawer,
-          { opacity: 0, y: -12, scale: 0.98 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power3.out' }
-        );
-        gsap.fromTo(
-          '.drawer-item',
-          { x: -10, opacity: 0 },
-          { x: 0, opacity: 1, stagger: 0.04, duration: 0.25, delay: 0.06, ease: 'power2.out' }
-        );
-      } else if (drawer) {
-        // Morph X back to 4-node geospatial grid
-        gsap.to('#grid-icon', { rotation: 0, duration: 0.35, ease: 'power3.out' });
-        gsap.to('.bar-1, .bar-2', { scaleX: 0, rotation: 0, duration: 0.2 });
-        gsap.to('.geo-dot', { scale: 1, opacity: 1, duration: 0.3, delay: 0.1, stagger: 0.03, ease: 'back.out(2)' });
+    const clearCloseTimer = () => {
+      if (closeTimer !== null) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
+
+    const setOverlay = (show: boolean) => {
+      gsap.to(overlay, {
+        opacity: show ? 1 : 0,
+        duration: reduceMotion ? 0 : show ? 0.3 : 0.22,
+        ease: 'power2.out',
+        onStart: () => {
+          if (show) overlay.classList.remove('pointer-events-none');
+        },
+        onComplete: () => {
+          if (!show) overlay.classList.add('pointer-events-none');
+        }
+      });
+    };
+
+    const openPanel = (name: string) => {
+      if (!isDesktopQuery.matches) return;
+      clearCloseTimer();
+      if (activeMenu === name) return;
+
+      const targetPanel = panels.find((p) => p.dataset.panel === name);
+      if (!targetPanel) return;
+
+      const prevMenu = activeMenu;
+      activeMenu = name;
+
+      // Update trigger active states
+      triggers.forEach((t) => {
+        const match = t.dataset.menu === name;
+        t.classList.toggle('is-menu-open', match);
+        t.setAttribute('aria-expanded', String(match));
+      });
+
+      // Solidify shell surface while menu is open
+      shell.classList.add('bg-[#F6F5F1]');
+      panelsWrap.style.borderTopColor = 'rgba(20, 20, 18, 0.12)';
+
+      // Measure target height
+      const targetHeight = targetPanel.scrollHeight;
+
+      // Fade out previous panel, fade in new panel
+      panels.forEach((p) => {
+        if (p === targetPanel) {
+          p.classList.remove('pointer-events-none');
+          gsap.killTweensOf(p);
+          gsap.to(p, {
+            opacity: 1,
+            duration: reduceMotion ? 0 : 0.28,
+            delay: prevMenu ? 0.06 : 0.08,
+            ease: 'power2.out'
+          });
+          if (!reduceMotion) {
+            const items = p.querySelectorAll('.panel-item');
+            gsap.fromTo(
+              items,
+              { y: 10, opacity: 0 },
+              { y: 0, opacity: 1, stagger: 0.035, duration: 0.3, delay: 0.05, ease: 'power3.out', overwrite: 'auto' }
+            );
+          }
+        } else {
+          p.classList.add('pointer-events-none');
+          gsap.to(p, { opacity: 0, duration: reduceMotion ? 0 : 0.16, ease: 'power2.in' });
+        }
+      });
+
+      // Smoothly expand/morph container height
+      gsap.to(panelsWrap, {
+        height: targetHeight,
+        duration: reduceMotion ? 0 : 0.36,
+        ease: 'power3.out',
+        overwrite: 'auto'
+      });
+
+      if (!prevMenu) setOverlay(true);
+    };
+
+    const closeAllPanels = () => {
+      clearCloseTimer();
+      if (!activeMenu) return;
+      activeMenu = null;
+
+      triggers.forEach((t) => {
+        t.classList.remove('is-menu-open');
+        t.setAttribute('aria-expanded', 'false');
+      });
+
+      panels.forEach((p) => {
+        p.classList.add('pointer-events-none');
+        gsap.to(p, { opacity: 0, duration: reduceMotion ? 0 : 0.18, ease: 'power2.in' });
+      });
+
+      gsap.to(panelsWrap, {
+        height: 0,
+        duration: reduceMotion ? 0 : 0.3,
+        ease: 'power3.inOut',
+        onComplete: () => {
+          if (!activeMenu) {
+            panelsWrap.style.borderTopColor = 'transparent';
+            shell.classList.remove('bg-[#F6F5F1]');
+          }
+        }
+      });
+
+      setOverlay(false);
+    };
+
+    const scheduleClose = () => {
+      clearCloseTimer();
+      closeTimer = window.setTimeout(closeAllPanels, 120);
+    };
+
+    triggers.forEach((trigger) => {
+      const menuName = trigger.dataset.menu;
+      if (!menuName) return;
+      trigger.addEventListener('mouseenter', () => openPanel(menuName), { signal });
+      trigger.addEventListener('focus', () => openPanel(menuName), { signal });
+    });
+
+    closeTriggers.forEach((el) => {
+      el.addEventListener('mouseenter', closeAllPanels, { signal });
+    });
+
+    shell.addEventListener('mouseenter', clearCloseTimer, { signal });
+    shell.addEventListener('mouseleave', scheduleClose, { signal });
+
+    // ───────────────── 4. MOBILE EXPANDING SHELL (108.supply behavior) ─────────────────
+    let isMobileOpen = false;
+
+    const setMobileOpen = (open: boolean) => {
+      if (!drawer || !toggleBtn) return;
+      isMobileOpen = open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      if (toggleLabel) toggleLabel.textContent = open ? 'Close' : 'Menu';
+
+      if (open) {
+        drawer.style.borderTopColor = 'rgba(20, 20, 18, 0.12)';
+        const targetH = drawer.scrollHeight;
+
+        gsap.to('#grid-icon', { rotation: 90, duration: 0.38, ease: 'back.out(1.7)' });
+        gsap.to('.geo-dot', { scale: 0, opacity: 0, duration: 0.18, stagger: 0.025 });
+        gsap.to('.bar-1', { scaleX: 1, rotation: 45, duration: 0.32, delay: 0.08, ease: 'power3.out' });
+        gsap.to('.bar-2', { scaleX: 1, rotation: -45, duration: 0.32, delay: 0.08, ease: 'power3.out' });
 
         gsap.to(drawer, {
-          opacity: 0,
-          y: -8,
-          scale: 0.98,
-          duration: 0.2,
-          ease: 'power2.in',
-          onComplete: () => drawer.classList.add('hidden')
+          height: targetH,
+          duration: reduceMotion ? 0 : 0.4,
+          ease: 'power3.out'
         });
+
+        if (!reduceMotion) {
+          gsap.fromTo(
+            '.drawer-item',
+            { y: 10, opacity: 0 },
+            { y: 0, opacity: 1, stagger: 0.04, duration: 0.28, delay: 0.08, ease: 'power2.out' }
+          );
+        }
+
+        setOverlay(true);
+      } else {
+        gsap.to('#grid-icon', { rotation: 0, duration: 0.32, ease: 'power3.out' });
+        gsap.to('.bar-1, .bar-2', { scaleX: 0, rotation: 0, duration: 0.18 });
+        gsap.to('.geo-dot', { scale: 1, opacity: 1, duration: 0.28, delay: 0.08, stagger: 0.025, ease: 'back.out(2)' });
+
+        gsap.to(drawer, {
+          height: 0,
+          duration: reduceMotion ? 0 : 0.32,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            if (!isMobileOpen) drawer.style.borderTopColor = 'transparent';
+          }
+        });
+
+        setOverlay(false);
       }
-    });
+    };
+
+    toggleBtn?.addEventListener('click', () => setMobileOpen(!isMobileOpen), { signal });
+
+    // Close on overlay click, Escape key, or breakpoint resize
+    overlay.addEventListener(
+      'click',
+      () => {
+        if (activeMenu) closeAllPanels();
+        if (isMobileOpen) setMobileOpen(false);
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape') {
+          if (activeMenu) closeAllPanels();
+          if (isMobileOpen) setMobileOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    isDesktopQuery.addEventListener(
+      'change',
+      () => {
+        if (activeMenu) closeAllPanels();
+        if (isMobileOpen) setMobileOpen(false);
+      },
+      { signal }
+    );
+
+    cleanupNavbar = () => {
+      clearCloseTimer();
+      ac.abort();
+    };
   };
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
@@ -216,4 +688,10 @@ const navLinks = [
   } else {
     document.addEventListener('DOMContentLoaded', initNavbar);
   }
+
+  document.addEventListener('astro:after-swap', initNavbar);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupNavbar?.();
+    cleanupNavbar = null;
+  });
 </script>

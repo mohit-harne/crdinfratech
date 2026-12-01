@@ -1,108 +1,333 @@
 ---
+// src/components/Footer.astro
 const currentYear = new Date().getFullYear();
+
+const capabilitiesLinks = [
+  { name: 'Drone LiDAR & Topo', href: '/services' },
+  { name: 'DGPS Geodetic Networks', href: '/services' },
+  { name: 'Orthomosaic Mapping', href: '/services' },
+  { name: 'DTM / DSM Volumetrics', href: '/services' },
+  { name: 'Highway Corridor Topo', href: '/services' },
+  { name: 'Utility Mapping (GPR)', href: '/services' }
+];
+
+const platformLinks = [
+  { name: 'About CRD', href: '/about' },
+  { name: 'Project Portfolio', href: '/projects' },
+  { name: 'Technical Deliverables', href: '/services' },
+  { name: 'Transmit Mission Brief', href: '/contact' },
+  { name: 'Request Survey RFP', href: '/contact' }
+];
 ---
 
-<footer class="relative z-10 bg-white border-t border-slate-200/90 text-slate-600 pt-16 pb-12 antialiased overflow-hidden">
-  
-  <!-- Subtle Watermark Background of CRD Logo (Centered, responsive & contained) -->
-  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-0">
-    <img 
-      src="/crd_logo.png" 
-      alt="" 
-      aria-hidden="true" 
-      class="w-[280px] sm:w-[480px] md:w-[620px] max-w-none opacity-[0.045] filter grayscale object-contain" 
+<footer
+  id="site-footer"
+  class="relative z-10 bg-[#E3E0D8] footer-arch-grid border-t border-[#141412]/16 text-[#5A5852] pt-14 sm:pt-20 pb-10 antialiased overflow-hidden"
+>
+  <!-- Subtle Watermark Background of CRD Logo (Printed into warm stone) -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden z-0">
+    <img
+      src="/crd_logo.png"
+      alt=""
+      aria-hidden="true"
+      class="w-[280px] sm:w-[480px] md:w-[620px] max-w-none opacity-[0.045] grayscale mix-blend-multiply object-contain"
     />
   </div>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-    
-    <!-- Top Row: Brand Info -->
-    <div class="space-y-4 max-w-xl">
-      <a href="/" class="inline-block group">
-        <img 
-          src="/crd_logo.png" 
-          alt="CRD Infratech" 
-          class="h-9 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-        />
-      </a>
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
 
-      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-        Precision aerial remote sensing, DGPS geodetic control networks, and high-density LiDAR terrain models engineered strictly for civil infrastructure and worksite intelligence.
-      </p>
+    <!-- 1. TOP EDITORIAL BAR: Brand + Live Telemetry + Back to Top -->
+    <div class="pb-12 border-b border-[#141412]/14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div class="space-y-4 max-w-xl">
+        <div class="flex items-center gap-3 flex-wrap">
+          <a href="/" class="inline-block group">
+            <img
+              src="/crd_logo.png"
+              alt="CRD Infratech"
+              class="h-9 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </a>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F6F5F1] border border-[#141412]/12 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#141412]">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+            DGCA &amp; SOI Datum Compliant
+          </span>
+        </div>
 
-      <div class="pt-1 flex items-center gap-2 text-[11px] font-mono text-slate-500">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span>DGCA & Survey of India Datum Compliant</span>
+        <p class="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
+          Precision aerial remote sensing, DGPS geodetic control networks, and high-density LiDAR terrain models engineered strictly for civil infrastructure and worksite intelligence.
+        </p>
+      </div>
+
+      <!-- Right: Live IST Clock + Back to Top -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <div class="px-3.5 py-2 rounded-full bg-[#ECEAE4] border border-[#141412]/12 text-[11px] font-mono text-[#141412] flex items-center gap-2">
+          <span class="text-[#78756E] uppercase tracking-wider">MH / IND</span>
+          <span class="text-[#141412]/25">|</span>
+          <span id="footer-ist-clock" class="font-semibold text-[#0052B4] tabular-nums">--:-- IST</span>
+        </div>
+
+        <button
+          id="back-to-top"
+          type="button"
+          class="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141412] hover:bg-[#0052B4] text-[#F6F5F1] text-[11px] font-mono font-semibold uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer"
+        >
+          <span>Top</span>
+          <svg
+            class="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Main Links & Info Grid: 2-column balanced grid on mobile, 12-column on desktop -->
-    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8">
-      
-      <!-- Core Capabilities (Left col on mobile) -->
-      <div class="col-span-1 lg:col-span-3 space-y-3">
-        <h3 class="text-xs font-mono font-bold tracking-wider uppercase text-[#0284C7]">Capabilities</h3>
-        <ul class="space-y-2 text-xs sm:text-sm">
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Drone LiDAR & Topo</a></li>
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">DGPS Geodetic Networks</a></li>
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Orthomosaic Mapping</a></li>
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">DTM / DSM Volumetrics</a></li>
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Highway Corridor Topo</a></li>
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Utility Mapping (GPR)</a></li>
+    <!-- 2. MAIN ARCHITECTURAL DIRECTORY GRID -->
+    <div class="py-12 sm:py-14 border-b border-[#141412]/14 grid grid-cols-2 lg:grid-cols-12 gap-y-10 gap-x-6 lg:gap-8">
+
+      <!-- Core Capabilities -->
+      <div class="footer-col col-span-1 lg:col-span-3 space-y-4">
+        <h3 class="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#0052B4]">
+          [ 01 ] Capabilities
+        </h3>
+        <ul class="space-y-2.5 text-xs sm:text-sm">
+          {capabilitiesLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="group inline-flex items-center gap-1.5 text-[#141412]/80 hover:text-[#0052B4] font-medium transition-colors"
+              >
+                <span class="relative block h-5 overflow-hidden leading-5">
+                  <span class="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+                    {item.name}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="block transition-transform duration-300 ease-out group-hover:-translate-y-full text-[#0052B4]"
+                  >
+                    {item.name}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <!-- Quick Links (Right col on mobile) -->
-      <div class="col-span-1 lg:col-span-3 space-y-3">
-        <h3 class="text-xs font-mono font-bold tracking-wider uppercase text-[#0284C7]">Platform</h3>
-        <ul class="space-y-2 text-xs sm:text-sm">
-          <li><a href="/about" class="text-slate-600 hover:text-[#0284C7] transition-colors">About CRD</a></li>
-          <li><a href="/projects" class="text-slate-600 hover:text-[#0284C7] transition-colors">Project Portfolio</a></li>
-          <li><a href="/services" class="text-slate-600 hover:text-[#0284C7] transition-colors">Technical Deliverables</a></li>
-          <li><a href="/contact" class="text-slate-600 hover:text-[#0284C7] transition-colors">Transmit Mission Brief</a></li>
-          <li><a href="/contact" class="text-slate-600 hover:text-[#0284C7] transition-colors">Request Survey RFP</a></li>
+      <!-- Platform -->
+      <div class="footer-col col-span-1 lg:col-span-3 space-y-4">
+        <h3 class="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#0052B4]">
+          [ 02 ] Platform
+        </h3>
+        <ul class="space-y-2.5 text-xs sm:text-sm">
+          {platformLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="group inline-flex items-center gap-1.5 text-[#141412]/80 hover:text-[#0052B4] font-medium transition-colors"
+              >
+                <span class="relative block h-5 overflow-hidden leading-5">
+                  <span class="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
+                    {item.name}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="block transition-transform duration-300 ease-out group-hover:-translate-y-full text-[#0052B4]"
+                  >
+                    {item.name}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <!-- Operations & Offices: Full width 2-column cards on mobile, 6 cols on desktop -->
-      <div class="col-span-2 lg:col-span-6 space-y-4">
-        <h3 class="text-xs font-mono font-bold tracking-wider uppercase text-[#0284C7]">Operations & Dispatch</h3>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed text-slate-600">
-          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
-            <span class="font-mono text-[10px] font-bold text-slate-500 uppercase block mb-1">Head Office</span>
-            <p class="font-medium text-slate-800">Basweshwar Nagar, Darwha Road, Yavatmal, Maharashtra</p>
+      <!-- Operations & Dispatch -->
+      <div class="footer-col col-span-2 lg:col-span-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#0052B4]">
+            [ 03 ] Operations &amp; Dispatch
+          </h3>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#78756E]">
+            Maharashtra, IN
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div class="p-4 rounded-xl bg-[#F6F5F1] border border-[#141412]/14 hover:border-[#0052B4]/45 transition-colors">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#78756E] mb-2">
+              <span class="font-semibold text-[#0052B4]">Head Office</span>
+              <span>HQ-01</span>
+            </div>
+            <p class="font-semibold text-[#141412]">
+              Basweshwar Nagar, Darwha Road, Yavatmal, Maharashtra
+            </p>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80">
-            <span class="font-mono text-[10px] font-bold text-slate-500 uppercase block mb-1">Branch Office</span>
-            <p class="font-medium text-slate-800">Plot No.43, Manish Nagar, Nagpur, Maharashtra</p>
+          <div class="p-4 rounded-xl bg-[#F6F5F1] border border-[#141412]/14 hover:border-[#0052B4]/45 transition-colors">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#78756E] mb-2">
+              <span class="font-semibold text-[#0052B4]">Branch Office</span>
+              <span>BR-02</span>
+            </div>
+            <p class="font-semibold text-[#141412]">
+              Plot No.43, Manish Nagar, Nagpur, Maharashtra
+            </p>
           </div>
         </div>
 
-        <div class="pt-1 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono">
-          <p>
-            <span class="text-slate-400">Email:</span> 
-            <a href="mailto:crdinfratech1@gmail.com" class="text-[#0284C7] font-semibold hover:underline">crdinfratech1@gmail.com</a>
-          </p>
-          <p>
-            <span class="text-slate-400">Direct:</span> 
-            <a href="tel:+917721048821" class="text-[#0284C7] font-semibold hover:underline">+91 77210 48821</a>
-          </p>
+        <!-- Direct Dispatch Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 font-mono text-xs">
+          <a
+            href="mailto:crdinfratech1@gmail.com"
+            class="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#ECEAE4] hover:bg-[#F6F5F1] border border-[#141412]/12 hover:border-[#0052B4]/45 transition-all"
+          >
+            <span class="truncate">
+              <span class="text-[#78756E] mr-1.5">MAIL</span>
+              <span class="text-[#141412] font-semibold group-hover:text-[#0052B4] transition-colors">
+                crdinfratech1@gmail.com
+              </span>
+            </span>
+            <span class="text-[#78756E] group-hover:text-[#0052B4] group-hover:translate-x-0.5 transition-all ml-2">&rarr;</span>
+          </a>
+
+          <a
+            href="tel:+917721048821"
+            class="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#ECEAE4] hover:bg-[#F6F5F1] border border-[#141412]/12 hover:border-[#0052B4]/45 transition-all"
+          >
+            <span>
+              <span class="text-[#78756E] mr-1.5">TEL</span>
+              <span class="text-[#141412] font-semibold group-hover:text-[#0052B4] transition-colors">
+                +91 77210 48821
+              </span>
+            </span>
+            <span class="text-[#78756E] group-hover:text-[#0052B4] group-hover:translate-x-0.5 transition-all ml-2">&rarr;</span>
+          </a>
         </div>
       </div>
 
     </div>
 
-  </div>
+    <!-- 3. MONUMENTAL EDITORIAL WORDMARK (108.supply colophon signature) -->
+    <div class="relative py-8 sm:py-12 border-b border-[#141412]/14 select-none overflow-hidden">
+      <span class="hidden sm:block absolute top-3 left-0 font-mono text-[10px] text-[#141412]/35" aria-hidden="true">+</span>
+      <span class="hidden sm:block absolute top-3 right-0 font-mono text-[10px] text-[#141412]/35" aria-hidden="true">+</span>
 
-  <!-- Bottom Legal & Telemetry -->
-  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-    <p>&copy; {currentYear} CRD Infratech. All Rights Reserved.</p>
-    <div class="flex flex-wrap items-center gap-6">
-      <a href="#" class="hover:text-slate-900 transition-colors">Privacy Policy</a>
-      <a href="#" class="hover:text-slate-900 transition-colors">Terms of Dispatch</a>
-      <a href="#" class="hover:text-slate-900 transition-colors">Geodetic Accreditations</a>
+      <div class="overflow-hidden">
+        <div
+          id="footer-wordmark"
+          class="font-extrabold uppercase tracking-[-0.045em] leading-[0.88] text-[#141412]/[0.92] text-center whitespace-nowrap"
+          style="font-size: clamp(2.6rem, 10.6vw, 8.8rem);"
+        >
+          CRD INFRATECH
+        </div>
+      </div>
     </div>
+
+    <!-- 4. BOTTOM LEGAL & TELEMETRY COLOPHON -->
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-[#5A5852]">
+      <p class="text-[#141412]/80">&copy; {currentYear} CRD Infratech. All Rights Reserved.</p>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <a href="#" class="hover:text-[#0052B4] transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-[#0052B4] transition-colors">Terms of Dispatch</a>
+        <a href="#" class="hover:text-[#0052B4] transition-colors">Geodetic Accreditations</a>
+      </div>
+    </div>
+
   </div>
 </footer>
+
+<style>
+  .footer-arch-grid {
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 18, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 18, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let cleanupFooter: (() => void) | null = null;
+
+  const initFooter = () => {
+    cleanupFooter?.();
+
+    const footer = document.getElementById('site-footer');
+    const clockEl = document.getElementById('footer-ist-clock');
+    const topBtn = document.getElementById('back-to-top');
+    const wordmark = document.getElementById('footer-wordmark');
+
+    if (!footer) return;
+
+    const ac = new AbortController();
+    const { signal } = ac;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Live IST Operations Clock
+    const updateClock = () => {
+      if (!clockEl) return;
+      const now = new Date();
+      const ist = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(now);
+      clockEl.textContent = `${ist} IST`;
+    };
+    updateClock();
+    const clockInterval = window.setInterval(updateClock, 30000);
+
+    // 2. Smooth Back to Top
+    topBtn?.addEventListener(
+      'click',
+      () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      },
+      { signal }
+    );
+
+    // 3. GSAP Monumental Wordmark & Column Reveal
+    const triggers: ScrollTrigger[] = [];
+    if (!reduceMotion && wordmark) {
+      const tween = gsap.from(wordmark, {
+        yPercent: 105,
+        duration: 1,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: wordmark,
+          start: 'top 95%',
+          once: true
+        }
+      });
+      if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
+    }
+
+    cleanupFooter = () => {
+      window.clearInterval(clockInterval);
+      ac.abort();
+      triggers.forEach((t) => t.kill());
+    };
+  };
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initFooter();
+  } else {
+    document.addEventListener('DOMContentLoaded', initFooter);
+  }
+
+  document.addEventListener('astro:after-swap', initFooter);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupFooter?.();
+    cleanupFooter = null;
+  });
+</script>

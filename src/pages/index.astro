@@ -1,6 +1,116 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+// Priority 1: Hydrology & Dam Safety Services (Flagship)
+const hydrologyServices = [
+  {
+    code: 'HYD-01',
+    category: 'Water Resource Engineering',
+    title: 'Hydrological Studies & Peak Discharge',
+    desc: 'Catchment & watershed delineation, rainfall–runoff analysis, flood estimation, design flood computation, and return-period analysis (25, 50, 100, 500 years).',
+    spec: 'HEC-HMS · Return Periods to 500-Yr',
+    stat: 'Peak Discharge Computation',
+    points: ['Catchment & watershed delineation', 'Rainfall–runoff modelling', 'Design flood & peak discharge reports']
+  },
+  {
+    code: 'HYD-02',
+    category: 'River & Cadastral Geomatics',
+    title: 'Red Line & Blue Line Survey',
+    desc: 'River cross-sections, floodplain mapping, high-resolution UAV orthomosaics, and statutory flood zone demarcation superimposed over cadastral Gat numbers.',
+    spec: 'Sub-cm UAV Topo + Cadastral Overlay',
+    stat: 'Statutory Flood Zone Demarcation',
+    points: ['River survey & floodplain contours', 'Cadastral/Gat number superimposition', 'Flood discharge & water-level analysis']
+  },
+  {
+    code: 'HYD-03',
+    category: 'Dam Safety & Disaster Mitigation',
+    title: 'Emergency Action Plan (EAP) for Dams',
+    desc: 'Hydrodynamic dam-break flood simulation, downstream 2D inundation modelling, evacuation routing, and vulnerable habitation mapping for statutory dam safety compliance.',
+    spec: 'HEC-RAS 2D · Breach Hydrograph',
+    stat: 'Dam Safety Act (CWC) Compliant',
+    points: ['Dam-break flood & breach analysis', 'Downstream inundation mapping', 'Habitation vulnerability & evacuation routes']
+  },
+  {
+    code: 'HYD-04',
+    category: 'Reservoir Submergence Geodesy',
+    title: 'Dam Backwater Study & Submergence',
+    desc: 'Reservoir backwater profiles, maximum flood level (MWL) water spread mapping, village-wise land submergence assessment, and GIS-based impact documentation.',
+    spec: 'Backwater Curves · Full Reservoir Level',
+    stat: 'Village & Land-Wise Impact Reports',
+    points: ['Reservoir backwater profile computation', 'MWL water spread & submergence mapping', 'Land-wise & Gat-wise submergence reports']
+  }
+];
+
+const projects = [
+  {
+    title: 'Interstate Expressway Corridor Survey',
+    client: 'National Highways Infrastructure',
+    tag: 'Highway & Corridor Topo',
+    sector: 'corridors',
+    code: 'EXP-145K',
+    scope: '145 km Drone Photogrammetry + DGPS Monumentation',
+    accuracy: '±1.8 cm RMSE Horizontal · ±2.5 cm Vertical',
+    metrics: ['145 km Centerline', '0.02m DTM Surface', 'Civil 3D Alignment'],
+    img: '/projects/1.png'
+  },
+  {
+    title: '500 MW Solar Photovoltaic Park Topography',
+    client: 'Clean Energy Power Grid',
+    tag: 'Renewable Topo & Contours',
+    sector: 'hydrology-energy',
+    code: 'SOL-500M',
+    scope: '1,200 Hectares DTM Surface Model & Hydrological Runoff',
+    accuracy: '±2.0 cm GSD with DSM Flow Direction Analysis',
+    metrics: ['1,200 Hectares', '0.25m Contours', 'Cut/Fill Balance'],
+    img: '/projects/2.png'
+  },
+  {
+    title: 'River Basin Catchment & Siltation Modeling',
+    client: 'Water Resources Dept',
+    tag: 'Bathymetry & Hydrography',
+    sector: 'hydrology-energy',
+    code: 'RIV-320H',
+    scope: 'Bathymetric Echo Sounding + UAV Shoreline DEM',
+    accuracy: '0.1m Contour Interval with Capacity Curve Computations',
+    metrics: ['Sonar + RTK GNSS', 'Siltation Volumetrics', 'Reservoir Capacity'],
+    img: '/projects/3.png'
+  },
+  {
+    title: 'Open-Pit Mining Stockpile & Volumetric Audit',
+    client: 'Mineral & Mining Corporation',
+    tag: 'Airborne LiDAR Scanning',
+    sector: 'lidar-subsurface',
+    code: 'MIN-082V',
+    scope: 'Dense Point Cloud Scanning & Automated Haul Road Grading',
+    accuracy: '±1.2 cm Volumetric Tolerance vs Weighbridge Data',
+    metrics: ['42 Stockpiles', '24 Hr Turnaround', '38M Point Cloud'],
+    img: '/projects/4.png'
+  },
+  {
+    title: 'Metro Rail Viaduct Structural As-Built Twin',
+    client: 'Urban Mass Transit Corporation',
+    tag: '3D Terrestrial SLAM & BIM',
+    sector: 'corridors',
+    code: 'MTR-28KM',
+    scope: 'Millimeter-Accurate Pier & Girder Deflection Inspection',
+    accuracy: 'Sub-centimeter BIM LOD 400 Alignment Delivery',
+    metrics: ['LOD 400 BIM', 'Clearance Envelope', 'WGS84 Tied'],
+    img: '/projects/5.png'
+  },
+  {
+    title: 'Smart City Subsurface Utility SUE Mapping',
+    client: 'Municipal Development Authority',
+    tag: 'Underground Geophysics (GPR)',
+    sector: 'lidar-subsurface',
+    code: 'SUE-064U',
+    scope: 'Dual-Frequency Ground Penetrating Radar Pipe & Conduit Scan',
+    accuracy: 'Up to 5.5m Depth Detection with ASCE 38-02 Quality Levels',
+    metrics: ['Quality Level A', 'Fiber/Gas/Water Mains', 'GIS Geodatabase'],
+    img: '/projects/6.png'
+  }
+];
+
+// Capabilities (Every survey discipline handled in-house)
 const surveyCategories = [
   {
     category: 'Aerial Remote Sensing',
@@ -9,7 +119,8 @@ const surveyCategories = [
     spec: 'GSD ≤ 1.2 cm/px',
     code: 'AIR-01',
     img: '/capabilities/1.png',
-    stat: '99.4% Surface Penetration'
+    stat: '99.4% Surface Penetration',
+    badge: 'DGCA Compliant'
   },
   {
     category: 'Ground Geodesy',
@@ -18,7 +129,8 @@ const surveyCategories = [
     spec: '±1.2 cm RMS',
     code: 'GEO-02',
     img: '/capabilities/2.png',
-    stat: 'SOI Geodetic Datum Linked'
+    stat: 'SOI Geodetic Datum Linked',
+    badge: 'SOI Datum Linked'
   },
   {
     category: 'Linear Corridors',
@@ -27,7 +139,8 @@ const surveyCategories = [
     spec: 'UAV + Total Station',
     code: 'INF-03',
     img: '/capabilities/3.png',
-    stat: 'IRC & MoRTH Compliant'
+    stat: 'IRC & MoRTH Compliant',
+    badge: 'NHAI / MoRTH Ready'
   },
   {
     category: 'Subsurface Geophysics',
@@ -36,7 +149,8 @@ const surveyCategories = [
     spec: 'Up to 6m Depth',
     code: 'SUB-04',
     img: '/capabilities/4.png',
-    stat: 'ASCE 38-02 Level A / B'
+    stat: 'ASCE 38-02 Level A / B',
+    badge: 'ASCE 38-02'
   },
   {
     category: 'Hydrographic & Marine',
@@ -45,7 +159,8 @@ const surveyCategories = [
     spec: 'Sonar + RTK GNSS',
     code: 'HYD-05',
     img: '/capabilities/5.png',
-    stat: 'Bathymetric Stage Curves'
+    stat: 'Bathymetric Stage Curves',
+    badge: 'RTK Corrected'
   },
   {
     category: 'Structural Geomatics',
@@ -54,280 +169,498 @@ const surveyCategories = [
     spec: 'Sub-centimeter BIM',
     code: 'STR-06',
     img: '/capabilities/6.png',
-    stat: 'LOD 400 Digital Twins'
+    stat: 'LOD 400 Digital Twins',
+    badge: 'LOD 400'
   }
 ];
 
+// Interactive Hydrological & Engineering Deliverables
 const deliverables = [
   {
-    id: 'mesh',
-    title: 'Georeferenced 3D Reality Mesh',
-    badge: 'Surface Photogrammetry',
-    format: '.OBJ · .FBX · Cesium 3D Tiles',
-    desc: 'Millimeter-accurate, georeferenced textured surface models allowing project engineers to inspect slopes, haul roads, and clearance envelopes directly in browser 3D viewers.',
-    metrics: ['0.015m Volumetric RMS', 'WGS84 / UTM Projected', '100% Surface Coverage'],
+    id: 'flood',
+    title: 'GIS Flood Inundation & Cadastral Superimposition',
+    badge: 'Statutory Hydrology',
+    format: 'GeoPDF · Shapefile · Civil 3D',
+    desc: 'Hydrodynamic 2D flood extent vectors aligned with revenue boundaries, parcel Gat numbers, and village assets for Red/Blue line approvals and municipal permissions.',
+    metrics: ['Gat Number Accurate', '25/50/100-Yr Return Periods', 'Revenue Department Ready'],
     video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     poster: '/deliverables/1.png'
   },
   {
-    id: 'ortho',
-    title: 'Sub-Centimeter True Orthomosaic',
-    badge: 'High-Res Aerial Map',
-    format: 'GeoTIFF · ECW · GeoPDF',
-    desc: 'Distortion-free, color-calibrated aerial orthophotos aligned to ground coordinates. Enables site engineers to take linear and area measurements down to individual road markings.',
-    metrics: ['GSD down to 0.8 cm/px', 'Seamless Radiometric Blend', 'AutoCAD & Civil 3D Ready'],
+    id: 'backwater',
+    title: 'Dam Backwater & Submergence Profiles',
+    badge: 'Dam Safety & Reservoir',
+    format: 'HEC-RAS · GeoTIFF · CAD Plan-Profile',
+    desc: 'Step-backwater calculation profiles and high-water reservoir spread contours identifying affected agricultural parcels, public roads, and residential structures.',
+    metrics: ['FRL & MWL Surface Analysis', 'Village-wise Area Impact', 'Hydro-Dynamic Profile Sheets'],
     video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     poster: '/deliverables/2.png'
   },
   {
     id: 'lidar',
-    title: 'Classified LiDAR Point Clouds',
-    badge: 'Bare-Earth Topo & Contours',
-    format: '.LAS · .LAZ · .E57',
-    desc: 'Billions of discrete laser return pulses split into ASPRS classifications (Ground, Low/High Veg, Structures). Eliminates dense canopy for accurate cut/fill calculations.',
-    metrics: ['16+ Laser Returns/m²', 'Canopy Penetration', 'Civil 3D Surface Ready'],
+    title: 'Classified Bare-Earth Catchment DTM',
+    badge: 'Drone LiDAR & Photogrammetry',
+    format: '.LAS · .LAZ · 0.2m Contours',
+    desc: 'Canopy-stripped high-density digital terrain models providing uncompromised ground elevation inputs for watershed delineation and hydraulic slope calculations.',
+    metrics: ['16+ Laser Returns/m²', 'Sub-15mm Vertical Tolerance', 'ASPRS Class 2 Bare-Earth'],
     video: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
     poster: '/deliverables/3.png'
   }
 ];
 
 const workflow = [
-  { step: '01', title: 'Geodetic Baseline & Permits', desc: 'DGCA airspace clearances, flight path authorization, and dual-frequency DGPS ground control point (GCP) layout.' },
-  { step: '02', title: 'Autonomous LiDAR & UAV Flight', desc: 'Automated high-overlap (80/75%) RTK/PPK drone flights, aerial LiDAR sweeps, and terrestrial total station validation.' },
-  { step: '03', title: 'Cloud Photogrammetry Processing', desc: 'Kinematic trajectory corrections, dense point cloud generation, automated vegetation removal, and DTM generation.' },
-  { step: '04', title: 'Engineering CAD & QA Delivery', desc: 'Civil 3D contours, cut/fill surface comparisons, stockpile volume balance reports, and signed surveyor sign-off.' }
+  { step: '01', title: 'SOI Datum & Catchment Topo', desc: 'Dual-frequency DGPS monumentation tied to Survey of India GTS benchmarks alongside automated high-overlap drone mapping.' },
+  { step: '02', title: 'Bathymetry & Hydrographic Sounding', desc: 'Echo-sounder river cross-sections and reservoir bed bathymetry merged seamlessly with aerial terrestrial terrain models.' },
+  { step: '03', title: 'Hydrodynamic & 2D Dam-Break Model', desc: '1D/2D hydraulic routing in HEC-RAS/HEC-HMS to simulate flood hydrographs, backwater curves, and downstream inundation.' },
+  { step: '04', title: 'Revenue Gat Mapping & EAP Dossier', desc: 'Superimposition on cadastral land records, village evacuation matrices, and formal sign-off for water resource department submission.' }
 ];
 
+// `target` is the raw number the counter animates to; `display` options handle formatting.
 const platformMetrics = [
-  { label: 'Absolute RMS Accuracy', val: '1.2', unit: 'cm', prefix: '±', sub: 'Tied to Survey of India geodetic datums' },
-  { label: 'Area Mapped Across India', val: '150', unit: 'k+', prefix: '', sub: 'Highways, solar parks & mining blocks' },
-  { label: 'CAD Delivery Turnaround', val: '48', unit: 'hrs', prefix: '', sub: 'Cloud processing with surveyor QA/QC' },
-  { label: 'DGCA Flight Compliance', val: '100', unit: '%', prefix: '', sub: '1,200+ zero-incident commercial sorties' }
+  { code: 'M-01', label: 'Catchments & Basins Studied', target: 85, decimals: 0, unit: '+', prefix: '', sub: 'River basins, irrigation reservoirs & nullahs' },
+  { code: 'M-02', label: 'River Cross-Sections Mapped', target: 1200, decimals: 0, unit: 'km+', prefix: '', sub: 'Red & Blue line flood zone demarcation' },
+  { code: 'M-03', label: 'Elevation RMS Accuracy', target: 1.2, decimals: 1, unit: 'cm', prefix: '±', sub: 'Tied directly to national GTS benchmarks' },
+  { code: 'M-04', label: 'Dam Safety & EAP Approvals', target: 100, decimals: 0, unit: '%', prefix: '', sub: 'Fully compliant with Central Water Commission (CWC)' }
 ];
+
+const standards = [
+  'Central Water Commission (CWC)',
+  'Survey of India (SOI)',
+  'NHAI',
+  'MoRTH',
+  'IRC',
+  'Dam Safety Act 2021',
+  'Water Resources Department',
+  'ASCE 38-02',
+  'ASPRS',
+  'DGCA'
+];
+
+const introText =
+  'We turn river surveys into signed dossiers. Hydrology, flood mapping and dam safety, delivered by hydrologists and geomatics engineers who work in the field first and the model second.';
 ---
 
-<Layout title="CRD Infratech — Precision Drone Surveying, LiDAR & Worksite Intelligence">
-  <div class="relative z-10 bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#0071E3] selection:text-white">
+<Layout title="CRD Group — Hydrology, Flood Mapping & Dam Safety Services">
+  <!-- Subtle architectural paper grain overlay -->
+  <div class="paper-grain fixed inset-0 z-[80] pointer-events-none" aria-hidden="true"></div>
 
-    <!-- 1. HERO SECTION (Apple Hardware Spotlight Aesthetic) -->
-    <section class="relative min-h-[94vh] flex items-center justify-center pt-32 pb-24 px-5 sm:px-8 overflow-hidden">
-      <!-- Apple-style Radial Spotlight & Ambient Mesh -->
-      <div class="absolute inset-0 bg-[radial-gradient(#D2D2D7_1px,transparent_1px)] [background-size:32px_32px] opacity-60 pointer-events-none"></div>
-      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[450px] bg-gradient-to-tr from-[#0071E3]/15 via-[#38BDF8]/15 to-[#6366F1]/10 blur-[140px] rounded-full pointer-events-none"></div>
-      <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-400/10 blur-[120px] rounded-full pointer-events-none"></div>
+  <!-- Scroll progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[100] pointer-events-none bg-[#141412]/10">
+    <div id="scroll-progress" class="h-full w-full origin-left bg-[#0052B4]" style="transform: scaleX(0)"></div>
+  </div>
 
-      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center relative z-10">
-        
-        <!-- Left: Copy & Actions -->
-        <div class="lg:col-span-7 space-y-8">
-          <div class="hero-anim inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-black/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-xs font-semibold text-[#1D1D1F]">
-            <span class="w-2 h-2 rounded-full bg-[#34C759] animate-pulse"></span>
-            <span class="text-[#0071E3] font-mono font-bold tracking-tight">DGCA TYPE-CERTIFIED</span>
-            <span class="text-slate-300">|</span>
-            <span class="text-[#6E6E73]">LiDAR & Geodetic Infrastructure</span>
-          </div>
+  <!-- Cursor-follow preview (desktop hover list) -->
+  <div
+    id="cursor-preview"
+    class="hidden lg:block fixed top-0 left-0 w-[330px] h-[225px] p-1.5 bg-[#F6F5F1] border border-[#141412]/20 rounded-xl overflow-hidden pointer-events-none z-[90] shadow-[0_28px_70px_rgba(20,20,18,0.28)] opacity-0 scale-75"
+    aria-hidden="true"
+  >
+    <div class="w-full h-full rounded-lg overflow-hidden bg-[#141412]">
+      <img id="cursor-preview-img" src="" alt="" class="w-full h-full object-cover" />
+    </div>
+  </div>
 
-          <h1 class="hero-anim text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-[-0.04em] text-[#1D1D1F] leading-[1.05]">
-            Worksite drone data, <br />
-            <span class="bg-gradient-to-r from-[#0071E3] via-[#0077ED] to-[#0284C7] bg-clip-text text-transparent">
-              mapped to the millimeter.
+  <div class="relative z-10 bg-[#ECEAE4] text-[#141412] antialiased selection:bg-[#0052B4] selection:text-[#F6F5F1] overflow-x-clip">
+
+    <!-- 1. HERO -->
+    <section id="hero" class="relative h-[100dvh] min-h-[640px] max-h-[1080px] w-full flex flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-10 px-4 sm:px-8 overflow-hidden bg-[#111315] text-[#F6F5F1]">
+
+      <div class="hero-media absolute inset-0 will-change-transform">
+        <video
+          class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          poster="https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=1920&q=80"
+        >
+          <source src="/dam_video.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="absolute inset-0 bg-[#0D1014]/50 z-[1] pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(13,16,20,0.72)_100%)] z-[1] pointer-events-none"></div>
+
+      <div class="w-full shrink-0 h-2 sm:h-4"></div>
+
+      <div class="hero-content max-w-5xl mx-auto w-full text-center relative z-10 space-y-4 sm:space-y-6 my-auto will-change-transform">
+
+        <div class="hero-anim inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#111315]/70 backdrop-blur-md border border-[#F6F5F1]/20 text-[11px] sm:text-xs font-medium text-[#F6F5F1] shadow-xl mx-auto">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          <span class="text-sky-300 font-mono font-semibold tracking-wider uppercase">Hydrology & Water Resources</span>
+          <span class="text-[#F6F5F1]/25 hidden sm:inline">/</span>
+          <span class="text-[#E3E0D8] hidden sm:inline font-mono">CRD Group Consultancy</span>
+        </div>
+
+        <!-- Masked line reveal headline -->
+        <h1 class="text-3xl sm:text-6xl xl:text-7xl font-extrabold tracking-[-0.04em] text-[#F6F5F1] leading-[1.08] max-w-4xl mx-auto drop-shadow-md">
+          <span class="line-mask block overflow-hidden pb-1">
+            <span class="line-inner block">Hydrology, Flood Mapping</span>
+          </span>
+          <span class="line-mask block overflow-hidden pb-2">
+            <span class="line-inner block bg-gradient-to-r from-[#F6F5F1] via-sky-200 to-sky-400 bg-clip-text text-transparent">
+              & Dam Safety Services.
             </span>
-          </h1>
+          </span>
+        </h1>
 
-          <p class="hero-anim text-base sm:text-lg text-[#6E6E73] max-w-xl leading-relaxed font-normal">
-            CRD Infratech fuses aerial LiDAR, dual-frequency DGPS geodetic control, and millimeter-grade reality twins into verified, design-ready CAD deliverables.
-          </p>
+        <p class="hero-anim text-sm sm:text-lg xl:text-xl text-[#E3E0D8]/90 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-sm px-2">
+          Comprehensive hydrological, flood mapping, and dam safety consultancy using advanced UAV surveying, bathymetry, GIS cadastral superimposition, and 2D hydraulic modelling.
+        </p>
 
-          <div class="hero-anim flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
-            <a 
-              href="/contact" 
-              class="px-8 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.98] text-white font-semibold text-sm transition-all shadow-[0_4px_14px_rgba(0,113,227,0.3)] hover:shadow-[0_6px_20px_rgba(0,113,227,0.4)] flex items-center justify-center gap-2 group cursor-pointer"
-            >
-              <span>Deploy Survey Mission</span>
-              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </a>
-            <a 
-              href="/services" 
-              class="px-7 py-3.5 rounded-full bg-white/90 hover:bg-white active:scale-[0.98] border border-black/[0.08] text-[#1D1D1F] font-semibold text-sm transition-all shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-md flex items-center justify-center"
-            >
-              Explore Capabilities &rarr;
-            </a>
+        <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+          <a
+            href="/contact"
+            data-magnetic
+            class="w-full sm:w-auto px-7 sm:px-9 py-3.5 rounded-full bg-[#F6F5F1] hover:bg-white active:scale-[0.98] text-[#141412] font-semibold text-xs sm:text-sm transition-colors shadow-[0_10px_30px_rgba(0,0,0,0.35)] flex items-center justify-center gap-2 group cursor-pointer"
+          >
+            <span>Request Hydrological Proposal</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+          <a
+            href="#hydrology-services"
+            data-scroll-to
+            data-magnetic
+            class="w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-full bg-[#141412]/55 hover:bg-[#141412]/80 active:scale-[0.98] border border-[#F6F5F1]/25 text-[#F6F5F1] font-semibold text-xs sm:text-sm transition-colors backdrop-blur-md flex items-center justify-center shadow-lg"
+          >
+            Explore Disciplines
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-anim max-w-6xl mx-auto w-full pt-3.5 border-t border-[#F6F5F1]/18 relative z-10 shrink-0">
+        <div class="flex items-center justify-center sm:justify-between flex-wrap gap-x-6 gap-y-2 text-[10px] sm:text-xs font-mono text-[#D6D3CB]">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span><strong class="text-[#F6F5F1] font-semibold">CWC & WRD</strong> COMPLIANT</span>
           </div>
-
-          <!-- Technical Spec Badges -->
-          <div class="hero-anim pt-6 flex flex-wrap items-center gap-6 sm:gap-8 border-t border-black/[0.08] text-xs font-mono text-[#6E6E73]">
-            <div><strong class="text-[#1D1D1F] font-bold">±12mm</strong> ABSOLUTE RMS</div>
-            <div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
-            <div><strong class="text-[#1D1D1F] font-bold">0.8 cm/px</strong> TRUE GSD</div>
-            <div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
-            <div><strong class="text-[#1D1D1F] font-bold">WGS84 / SOI</strong> DATUMS</div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+            <span><strong class="text-[#F6F5F1] font-semibold">1D / 2D</strong> HEC-RAS</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+            <span><strong class="text-[#F6F5F1] font-semibold">GAT-LEVEL</strong> CADASTRAL</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+            <span><strong class="text-sky-300 font-semibold">±12mm</strong> RMS GROUND</span>
           </div>
         </div>
-
-        <!-- Right: Glassmorphic Hardware HUD Simulator -->
-        <div class="hero-anim lg:col-span-5">
-          <div class="relative rounded-3xl border border-black/[0.08] bg-white/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
-            <!-- Simulated Top Bar -->
-            <div class="px-5 py-3.5 bg-[#F5F5F7]/80 backdrop-blur-md border-b border-black/[0.06] flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#34C759]"></span>
-                <span class="text-xs font-mono font-bold text-[#1D1D1F] tracking-tight">SURVEY_3D_VIEWER // HIGHWAY_04</span>
-              </div>
-              <span class="text-[11px] font-mono text-[#0071E3] bg-[#0071E3]/10 px-2.5 py-0.5 rounded-full font-semibold border border-[#0071E3]/20">
-                RTK FIXED
-              </span>
-            </div>
-
-            <!-- Viewport with Video Surface -->
-            <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
-              <video
-                class="w-full h-full object-cover"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="auto"
-                poster="https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=1200&q=80"
-              >
-                <source src="/survey_video.mp4" type="video/mp4" />
-              </video>
-
-              <!-- Subtle Elevation Contour Heatmap Overlay -->
-              <div class="absolute inset-0 bg-gradient-to-tr from-[#0071E3]/15 via-transparent to-amber-500/10 pointer-events-none"></div>
-
-              <!-- Real-time HUD Measurement Box (Glassmorphic) -->
-              <div class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 p-2 sm:p-3 rounded-xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-[0_8px_20px_rgba(0,0,0,0.12)] text-[9px] sm:text-xs font-mono text-[#1D1D1F] space-y-0.5 sm:space-y-1">
-                <div class="text-[8px] sm:text-[10px] uppercase font-bold text-[#86868B] tracking-wider">CUT / FILL BALANCE</div>
-                <div class="text-[#34C759] font-bold leading-tight">CUT: +18,450 m³</div>
-                <div class="text-[#FF3B30] font-bold leading-tight">FILL: -4,120 m³</div>
-                <div class="text-[8px] sm:text-[10px] text-[#6E6E73] pt-0.5 sm:pt-1 border-t border-slate-100 font-semibold leading-tight">NET: +14,330 m³</div>
-              </div>
-
-              <!-- Coordinate Telemetry HUD -->
-              <div class="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-white/90 backdrop-blur-xl border border-white/80 shadow-xs text-[9px] sm:text-[11px] font-mono text-[#1D1D1F] flex items-center gap-1.5 sm:gap-2">
-                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#0071E3] animate-ping"></span>
-                <span>20.4037° N, 78.1250° E</span>
-              </div>
-            </div>
-
-            <!-- Bottom Telemetry HUD Bar -->
-            <div class="p-3.5 bg-[#F5F5F7]/80 backdrop-blur-md border-t border-black/[0.06] grid grid-cols-3 gap-2 text-center text-xs">
-              <div class="p-2.5 rounded-xl bg-white border border-black/[0.04] shadow-2xs">
-                <div class="text-[#86868B] text-[10px] font-mono font-medium">POINT CLOUD</div>
-                <div class="font-extrabold text-[#1D1D1F] mt-0.5 font-mono">38.4M Pts</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-white border border-black/[0.04] shadow-2xs">
-                <div class="text-[#86868B] text-[10px] font-mono font-medium">CONTOUR INT.</div>
-                <div class="font-extrabold text-[#1D1D1F] mt-0.5 font-mono">0.20 m</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-white border border-black/[0.04] shadow-2xs">
-                <div class="text-[#86868B] text-[10px] font-mono font-medium">TOLERANCE</div>
-                <div class="font-extrabold text-[#0071E3] mt-0.5 font-mono">± 0.012 m</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- 2. TELEMETRY & METRICS (Apple Stat Block) -->
-    <section class="py-20 px-5 sm:px-8 bg-white border-y border-black/[0.06] relative">
+    <!-- 2. STANDARDS MARQUEE (scroll-velocity reactive) -->
+    <section class="py-7 bg-[#E3E0D8] border-b border-[#141412]/14 overflow-hidden" aria-label="Standards and authorities we work to">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 mb-3.5 flex items-center justify-between">
+        <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#5A5852]">[ 00 ] Engineered to Statutory Standards</span>
+        <span class="hidden sm:inline text-[11px] font-mono uppercase tracking-[0.15em] text-[#78756E]">IND / NATIONAL DATUM</span>
+      </div>
+      <div class="marquee flex w-max will-change-transform" data-marquee data-speed="58">
+        {[0, 1].map(() => (
+          <div class="marquee-group flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+            {standards.map((s) => (
+              <span class="flex items-center gap-10 text-xl sm:text-3xl font-bold tracking-[-0.02em] text-[#141412]/80 whitespace-nowrap">
+                {s}
+                <span class="text-xs font-mono text-[#0052B4]">+</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. SCRUBBED INTRO TEXT (Architectural drafting grid backdrop) -->
+    <section class="py-24 sm:py-36 px-5 sm:px-8 bg-[#ECEAE4] arch-grid-bg border-b border-[#141412]/14 relative">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal-up flex items-center justify-between border-b border-[#141412]/14 pb-4 mb-10 text-[11px] font-mono uppercase tracking-[0.18em]">
+          <span class="text-[#0052B4] font-semibold">[ 01 ] Practice Statement</span>
+          <span class="text-[#5A5852]">FIELD GEOMATICS → HYDRAULIC SIGN-OFF</span>
+        </div>
+        <p id="scrub-text" class="text-2xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-[-0.03em] leading-[1.18] text-[#141412]">
+          {introText}
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. TELEMETRY & METRICS (Hairline-joined architectural grid) -->
+    <section class="py-16 sm:py-20 px-5 sm:px-8 bg-[#F6F5F1] border-b border-[#141412]/14 relative">
       <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#141412]/14 border border-[#141412]/14 rounded-2xl overflow-hidden shadow-[0_1px_0_rgba(255,255,255,0.6)]">
           {platformMetrics.map((item) => (
-            <div class="metric-card p-8 rounded-3xl bg-[#F5F5F7] border border-black/[0.04] hover:bg-white hover:border-[#0071E3]/40 hover:shadow-[0_12px_32px_rgba(0,113,227,0.08)] transition-all duration-300 flex flex-col justify-between group">
-              <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0071E3]">{item.label}</span>
-              <div class="my-6">
-                <div class="text-5xl lg:text-6xl font-extrabold text-[#1D1D1F] tracking-tight flex items-baseline font-mono group-hover:scale-[1.02] transition-transform">
-                  {item.prefix && <span class="text-[#86868B] mr-0.5">{item.prefix}</span>}
-                  <span class="counter" data-target={item.val}>0</span>
-                  <span class="text-[#0071E3] text-3xl ml-1">{item.unit}</span>
+            <div class="metric-card p-8 sm:p-9 bg-[#F6F5F1] hover:bg-[#ECEAE4]/85 transition-colors duration-300 flex flex-col justify-between group">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#5A5852]">{item.label}</span>
+                <span class="text-[10px] font-mono text-[#78756E]">{item.code}</span>
+              </div>
+              <div class="my-7">
+                <div class="text-5xl lg:text-[3.4rem] font-extrabold text-[#141412] tracking-tight flex items-baseline font-mono group-hover:translate-x-0.5 transition-transform">
+                  {item.prefix && <span class="text-[#78756E] mr-0.5 text-3xl">{item.prefix}</span>}
+                  <span class="counter" data-target={item.target} data-decimals={item.decimals}>0</span>
+                  <span class="text-[#0052B4] text-2xl sm:text-3xl ml-1 font-bold">{item.unit}</span>
                 </div>
               </div>
-              <p class="text-xs text-[#6E6E73] leading-relaxed">{item.sub}</p>
+              <p class="text-xs text-[#5A5852] leading-relaxed pt-4 border-t border-[#141412]/10">{item.sub}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE DELIVERABLES (Smooth Apple-Grade Segmented Studio) -->
-    <section id="deliverables" class="py-28 px-5 sm:px-8 bg-[#F5F5F7] border-b border-black/[0.06]">
-      <div class="max-w-7xl mx-auto space-y-16">
-        
-        <div class="max-w-3xl space-y-4 reveal-up">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0071E3]/10 text-xs font-mono font-bold text-[#0071E3] border border-[#0071E3]/20">
-            ENGINEERING DELIVERABLES
+    <!-- 5. FLAGSHIP: HYDROLOGY & DAM SAFETY SERVICES (With blended collage background) -->
+    <section id="hydrology-services" class="relative py-24 sm:py-32 px-5 sm:px-8 bg-[#ECEAE4] border-b border-[#141412]/14 overflow-hidden">
+
+      <!-- Collage Background Image + Warm Stone Atmospheric Veil -->
+      <div class="absolute inset-0 pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">
+        <img
+          src="/hydrology_bg.png"
+          alt=""
+          loading="lazy"
+          class="hydrology-bg-img w-full h-[116%] -top-[8%] relative object-cover object-center opacity-85 sm:opacity-85 will-change-transform"
+        />
+        <div class="absolute inset-0 "></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(236,234,228,0.55)_100%)]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto space-y-14">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#141412]/16">
+          <div class="max-w-3xl space-y-4">
+            <div class="reveal-up inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F6F5F1]/90 backdrop-blur-md text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#0052B4] border border-[#141412]/14 shadow-2xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0052B4]"></span>
+              [ 02 ] Flagship Practice Area
+            </div>
+            <h2 class="reveal-up text-3xl sm:text-5xl font-extrabold text-[#141412] tracking-[-0.035em] leading-[1.08]">
+              Hydrology, Flood Mapping <br class="hidden sm:inline" />& Dam Safety Services
+            </h2>
           </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-[#1D1D1F] tracking-[-0.03em]">
-            Data you can actually design and build on.
-          </h2>
-          <p class="text-[#6E6E73] text-base sm:text-lg leading-relaxed">
-            Eliminate communication gaps between site crews and CAD designers. All aerial captures export directly into AutoCAD Civil 3D, ArcGIS Pro, Bentley MicroStation, and QGIS.
+          <p class="reveal-up text-[#141412]/80 text-sm sm:text-base leading-relaxed max-w-md font-medium">
+            CRD Group delivers accurate, data-driven technical assessments and mapping solutions supporting irrigation authorities, municipal corporations, infrastructure concessionaires, and dam safety bodies.
           </p>
         </div>
 
-        <!-- Interactive Tabbed Switcher -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {hydrologyServices.map((service) => (
+            <div class="batch-card tilt-card rounded-2xl bg-[#F6F5F1]/90 backdrop-blur-md border border-[#141412]/16 p-7 sm:p-9 hover:bg-[#F6F5F1] hover:border-[#0052B4]/60 hover:shadow-[0_18px_40px_rgba(20,20,18,0.1)] transition-[background-color,border-color,box-shadow] duration-300 flex flex-col justify-between group will-change-transform">
+              <div class="space-y-5">
+                <div class="flex items-center justify-between gap-3 flex-wrap pb-4 border-b border-[#141412]/12">
+                  <span class="text-[11px] font-mono font-semibold text-[#141412] uppercase tracking-[0.12em] bg-[#E3E0D8]/90 px-2.5 py-1 rounded-md border border-[#141412]/12">
+                    <span class="text-[#0052B4]">{service.code}</span> · {service.category}
+                  </span>
+                  <span class="text-[11px] font-mono text-[#5A5852] font-medium">
+                    {service.spec}
+                  </span>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-[#141412] tracking-[-0.025em] group-hover:text-[#0052B4] transition-colors">
+                  {service.title}
+                </h3>
+
+                <p class="text-sm sm:text-[15px] text-[#5A5852] leading-relaxed">
+                  {service.desc}
+                </p>
+
+                <div class="pt-3 space-y-2.5 border-t border-[#141412]/10">
+                  {service.points.map((pt) => (
+                    <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#141412]">
+                      <span class="font-mono text-[#0052B4] font-bold leading-5">→</span>
+                      <span>{pt}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div class="mt-8 pt-4 border-t border-[#141412]/12 flex items-center justify-between gap-3 flex-wrap text-xs font-mono">
+                <span class="text-emerald-800 font-semibold flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  {service.stat}
+                </span>
+                <a href="/contact" class="font-semibold text-[#141412] hover:text-[#0052B4] transition-colors inline-flex items-center gap-1 underline underline-offset-4 decoration-[#141412]/25 hover:decoration-[#0052B4]">
+                  Request Brief &rarr;
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="reveal-up p-6 sm:p-9 rounded-2xl bg-[#E3E0D8]/90 backdrop-blur-md arch-grid-bg border border-[#141412]/18 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_12px_32px_rgba(20,20,18,0.06)]">
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-mono font-semibold text-[#0052B4] uppercase tracking-[0.16em]">Statutory Mandate · CWC / WRD</div>
+            <div class="text-lg sm:text-xl font-extrabold text-[#141412] tracking-tight">
+              Need statutory Emergency Action Plans (EAPs) under the Dam Safety Act 2021?
+            </div>
+            <p class="text-xs sm:text-sm text-[#5A5852] max-w-2xl leading-relaxed">
+              We compile tier-1 hydrological reports, dam-break inundation maps, breach hydrographs, and habitation evacuation tables tailored for Water Resources Department (WRD) and CWC scrutiny.
+            </p>
+          </div>
+          <a href="/contact" data-magnetic class="px-6 py-3.5 rounded-full bg-[#141412] hover:bg-[#0052B4] text-[#F6F5F1] font-semibold text-xs font-mono uppercase tracking-wider shrink-0 shadow-sm transition-colors">
+            Consult Hydrologist &rarr;
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. CAPABILITIES: HOVER INDEX LIST with cursor-follow preview -->
+    <section id="services" class="py-24 sm:py-32 px-5 sm:px-8 bg-[#F6F5F1] border-b border-[#141412]/14">
+      <div class="max-w-7xl mx-auto space-y-14">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="reveal-up block text-[11px] font-mono uppercase tracking-[0.18em] text-[#0052B4] font-semibold">[ 03 ] Capabilities Index</span>
+            <h2 class="reveal-up text-3xl sm:text-5xl font-extrabold text-[#141412] tracking-[-0.035em] leading-[1.08]">
+              Every survey discipline. <br />Handled in-house.
+            </h2>
+            <p class="reveal-up text-[#5A5852] text-sm sm:text-base leading-relaxed">
+              From high-altitude LiDAR sweeps to subsurface geophysical radargrams, CRD Infratech equips your engineering projects with spatial certainty.
+            </p>
+          </div>
+          <a href="/services" class="reveal-up inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] font-semibold text-[#141412] hover:text-[#0052B4] pb-1 border-b border-[#141412]/30 hover:border-[#0052B4] transition-colors">
+            <span>View Technical Specifications</span> &rarr;
+          </a>
+        </div>
+
+        <ul class="hover-list border-t border-[#141412]/16" id="hover-list">
+          {surveyCategories.map((item) => (
+            <li class="hover-row border-b border-[#141412]/14" data-img={item.img}>
+              <a href="/services" class="group grid grid-cols-12 items-center gap-4 py-7 sm:py-8 px-2 -mx-2 rounded-xl hover:bg-[#ECEAE4]/75 transition-[padding,background-color] duration-400 lg:hover:pl-5">
+                <span class="col-span-3 sm:col-span-2 text-xs font-mono font-semibold text-[#78756E] group-hover:text-[#0052B4] transition-colors">
+                  [{item.code}]
+                </span>
+                <div class="col-span-9 sm:col-span-6 lg:col-span-5">
+                  <div class="text-[11px] font-mono font-semibold text-[#0052B4] uppercase tracking-[0.14em] mb-1">{item.category}</div>
+                  <h3 class="text-xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#141412] group-hover:text-[#0052B4] transition-colors">{item.title}</h3>
+                </div>
+                <p class="hidden lg:block lg:col-span-3 text-sm text-[#5A5852] leading-relaxed">{item.desc}</p>
+                <div class="col-span-12 sm:col-span-4 lg:col-span-2 flex sm:flex-col sm:items-end gap-2 sm:gap-1.5 text-[11px] font-mono">
+                  <span class="px-2.5 py-1 rounded-md bg-[#E3E0D8] border border-[#141412]/12 font-semibold text-[#141412]">{item.spec}</span>
+                  <span class="text-[#78756E]">{item.badge}</span>
+                </div>
+                <!-- Mobile / touch thumbnail -->
+                <div class="col-span-12 lg:hidden mt-2 p-1.5 rounded-xl bg-[#ECEAE4] border border-[#141412]/12">
+                  <div class="rounded-lg overflow-hidden h-44 bg-[#141412] relative">
+                    <img src={item.img} alt={item.title} loading="lazy" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#141412]/70 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-3 left-3.5 text-[11px] font-mono text-[#F6F5F1] font-medium">{item.stat}</span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- 7. DRIFT GALLERY (scroll-scrubbed opposing rows — mounted print plates) -->
+    <section class="py-16 sm:py-20 bg-[#E3E0D8] overflow-hidden border-b border-[#141412]/14" aria-label="Survey capability gallery">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 mb-8 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-[#5A5852]">
+        <span>[ 04 ] Field Capture Plates</span>
+        <span class="hidden sm:inline">UAV · LIDAR · BATHYMETRY · GPR</span>
+      </div>
+      <div class="space-y-5">
+        <div class="drift-row flex gap-5 w-max pl-5" data-dir="-1">
+          {[...projects, ...projects].map((item) => (
+            <div class="w-[265px] sm:w-[390px] p-2 rounded-2xl bg-[#F6F5F1] border border-[#141412]/14 shadow-[0_6px_20px_rgba(20,20,18,0.05)] shrink-0">
+              <div class="relative w-full h-[175px] sm:h-[245px] rounded-xl overflow-hidden bg-[#141412]">
+                <img src={item.img} alt={item.title} loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141412]/70 via-transparent to-transparent"></div>
+                <span class="absolute bottom-3 left-3.5 text-[11px] font-mono text-[#F6F5F1] font-medium">{item.code} · {item.title}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="drift-row flex gap-5 w-max pl-5" data-dir="1">
+          {[...surveyCategories].reverse().concat([...surveyCategories].reverse()).map((item) => (
+            <div class="w-[265px] sm:w-[390px] p-2 rounded-2xl bg-[#F6F5F1] border border-[#141412]/14 shadow-[0_6px_20px_rgba(20,20,18,0.05)] shrink-0">
+              <div class="relative w-full h-[175px] sm:h-[245px] rounded-xl overflow-hidden bg-[#141412]">
+                <img src={item.img} alt={item.title} loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#141412]/70 via-transparent to-transparent"></div>
+                <span class="absolute bottom-3 left-3.5 text-[11px] font-mono text-[#F6F5F1] font-medium">{item.stat}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DELIVERABLES STUDIO -->
+    <section id="deliverables" class="py-24 sm:py-32 px-5 sm:px-8 bg-[#ECEAE4] border-b border-[#141412]/14">
+      <div class="max-w-7xl mx-auto space-y-14">
+
+        <div class="max-w-3xl space-y-4">
+          <div class="reveal-up inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#E3E0D8] text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#0052B4] border border-[#141412]/12">
+            [ 05 ] Technical Artifacts
+          </div>
+          <h2 class="reveal-up text-3xl sm:text-5xl font-extrabold text-[#141412] tracking-[-0.035em] leading-[1.08]">
+            Deliverables engineered for WRD, CWC & design engineers.
+          </h2>
+          <p class="reveal-up text-[#5A5852] text-base sm:text-lg leading-relaxed">
+            Eliminate gaps between survey crews and hydraulic modeling teams. Our field data exports directly into HEC-RAS, Civil 3D, ArcGIS Pro, and QGIS.
+          </p>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          <!-- Left: Tab Controls -->
+
           <div class="lg:col-span-5 flex flex-col justify-between gap-4">
             {deliverables.map((item, index) => (
-              <div 
-                class={`deliverable-tab cursor-pointer p-7 rounded-3xl border transition-all duration-300 ${
-                  index === 0 
-                    ? 'bg-white border-[#0071E3] shadow-[0_12px_32px_rgba(0,113,227,0.12)] ring-2 ring-[#0071E3]/20' 
-                    : 'bg-white/70 border-black/[0.06] hover:bg-white hover:border-black/[0.12]'
+              <button
+                type="button"
+                class={`deliverable-tab batch-card text-left cursor-pointer p-6 sm:p-7 rounded-2xl border transition-all duration-300 ${
+                  index === 0
+                    ? 'bg-[#F6F5F1] border-[#0052B4] shadow-[0_14px_32px_rgba(20,20,18,0.08)] ring-1 ring-[#0052B4]/30'
+                    : 'bg-[#E3E0D8]/65 border-[#141412]/12 hover:bg-[#F6F5F1] hover:border-[#141412]/25'
                 }`}
                 data-target={item.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
               >
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-mono font-bold text-[#0071E3] uppercase tracking-wider">{item.badge}</span>
-                  <span class="text-[11px] font-mono text-[#6E6E73] bg-[#F5F5F7] px-2.5 py-0.5 rounded-full font-semibold border border-black/[0.04]">{item.format}</span>
+                <div class="flex items-center justify-between gap-2 flex-wrap mb-2.5">
+                  <span class="text-[11px] font-mono font-semibold text-[#0052B4] uppercase tracking-[0.12em]">{item.badge}</span>
+                  <span class="text-[10px] font-mono text-[#5A5852] bg-[#ECEAE4] px-2.5 py-0.5 rounded-md font-semibold border border-[#141412]/10">{item.format}</span>
                 </div>
-                <h3 class="text-xl font-bold text-[#1D1D1F] tracking-tight">{item.title}</h3>
-                <p class="text-xs sm:text-sm text-[#6E6E73] mt-2 leading-relaxed">{item.desc}</p>
-                
-                <div class="mt-4 pt-4 border-t border-black/[0.06] flex flex-wrap gap-2">
+                <h3 class="text-lg sm:text-xl font-bold text-[#141412] tracking-tight">{item.title}</h3>
+                <p class="text-xs sm:text-sm text-[#5A5852] mt-2 leading-relaxed">{item.desc}</p>
+
+                <div class="mt-4 pt-3.5 border-t border-[#141412]/10 flex flex-wrap gap-2">
                   {item.metrics.map((m) => (
-                    <span class="text-[10px] font-mono bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-1 rounded-full border border-black/[0.05] font-medium">
+                    <span class="text-[10px] font-mono bg-[#ECEAE4] text-[#141412] px-2.5 py-1 rounded-md border border-[#141412]/10 font-medium">
                       ✓ {m}
                     </span>
                   ))}
                 </div>
-              </div>
+              </button>
             ))}
           </div>
 
-          <!-- Right: Video Frame with Crossfade Controls -->
-          <div class="lg:col-span-7 rounded-3xl bg-white border border-black/[0.08] p-3 flex flex-col justify-between overflow-hidden relative shadow-[0_20px_50px_rgba(0,0,0,0.06)] min-h-[460px]">
-            <div class="relative w-full h-full rounded-2xl overflow-hidden bg-slate-950">
+          <div class="reveal-up lg:col-span-7 rounded-2xl bg-[#F6F5F1] border border-[#141412]/16 p-3 flex flex-col justify-between overflow-hidden relative shadow-[0_20px_50px_rgba(20,20,18,0.08)] min-h-[360px] sm:min-h-[460px] lg:sticky lg:top-24 lg:self-start lg:h-[560px]">
+            <div class="relative w-full h-full min-h-[340px] rounded-xl overflow-hidden bg-[#111315]">
               {deliverables.map((item, idx) => (
-                <div 
-                  class={`deliverable-preview absolute inset-0 w-full h-full transition-opacity duration-500 ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`} 
+                <div
+                  class={`deliverable-preview absolute inset-0 w-full h-full ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
                   id={`preview-${item.id}`}
                 >
-                  <video 
-                    class="w-full h-full object-cover" 
-                    autoplay 
-                    loop 
-                    muted 
+                  <video
+                    class="w-full h-full object-cover"
+                    autoplay={idx === 0}
+                    loop
+                    muted
                     playsinline
+                    preload="metadata"
                     poster={item.poster}
                   >
                     <source src={item.video} type="video/mp4" />
                   </video>
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                  
-                  <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-                    <div class="bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/80 font-semibold text-[#1D1D1F] shadow-sm">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#111315]/80 via-transparent to-transparent"></div>
+
+                  <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+                    <div class="bg-[#F6F5F1]/95 backdrop-blur-md px-3.5 py-1.5 rounded-md border border-[#141412]/15 font-semibold text-[#141412] shadow-sm">
                       EXPORT: {item.format}
                     </div>
-                    <div class="bg-[#0071E3] text-white backdrop-blur-md px-3.5 py-1.5 rounded-full font-semibold shadow-sm">
-                      SURVEY OF INDIA VALIDATED
+                    <div class="bg-[#0052B4] text-[#F6F5F1] px-3.5 py-1.5 rounded-md font-semibold shadow-sm tracking-wide">
+                      VERIFIED HYDROLOGICAL MODEL
                     </div>
                   </div>
                 </div>
@@ -336,128 +669,79 @@ const platformMetrics = [
           </div>
 
         </div>
-
       </div>
     </section>
 
-    <!-- 4. CAPABILITIES CATALOG (Elevated Apple-Style Bento Grid) -->
-    <section id="services" class="py-28 px-5 sm:px-8 bg-white border-b border-black/[0.06]">
-      <div class="max-w-7xl mx-auto space-y-16">
-        
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-up">
-          <div class="max-w-2xl space-y-3">
-            <span class="text-xs font-mono uppercase tracking-widest text-[#0071E3] font-bold">Capabilities</span>
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-[#1D1D1F] tracking-[-0.03em]">
-              Every survey discipline. <br />Handled in-house.
-            </h2>
-            <p class="text-[#6E6E73] text-base leading-relaxed">
-              From high-altitude LiDAR sweeps to subsurface geophysical radargrams, CRD Infratech equips your engineering projects with spatial certainty.
-            </p>
-          </div>
-          <a href="/services" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0071E3] hover:underline underline-offset-4">
-            <span>View Technical Specifications</span> &rarr;
-          </a>
-        </div>
+    <!-- 9. WORKFLOW (sticky heading + scroll-activated steps + progress line) -->
+    <section id="workflow" class="py-24 sm:py-32 px-5 sm:px-8 bg-[#F6F5F1] border-b border-[#141412]/14">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {surveyCategories.map((item) => (
-            <article class="service-card group rounded-3xl bg-[#F5F5F7] border border-black/[0.04] overflow-hidden hover:bg-white hover:border-[#0071E3]/40 hover:shadow-[0_20px_40px_rgba(0,113,227,0.08)] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div class="relative h-60 overflow-hidden bg-slate-900">
-                  <img
-                    src={item.img}
-                    alt={item.title}
-                    loading="lazy"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                  
-                  <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-mono font-bold text-[#1D1D1F] shadow-xs">
-                    {item.spec}
-                  </span>
-
-                  <span class="absolute top-4 right-4 text-xs font-mono font-semibold text-white bg-black/60 px-2.5 py-0.5 rounded-full backdrop-blur-md">
-                    {item.code}
-                  </span>
-
-                  <div class="absolute bottom-3 left-4 text-[11px] font-mono text-white/90 font-medium">
-                    {item.stat}
-                  </div>
-                </div>
-
-                <div class="p-8 space-y-3">
-                  <div class="text-[11px] font-mono font-bold text-[#0071E3] uppercase tracking-wider">{item.category}</div>
-                  <h3 class="text-xl font-bold text-[#1D1D1F] tracking-tight group-hover:text-[#0071E3] transition-colors">{item.title}</h3>
-                  <p class="text-sm text-[#6E6E73] leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-
-              <div class="px-8 py-4 border-t border-black/[0.06] bg-white/60 flex items-center justify-between text-xs font-mono">
-                <span class="text-[#86868B]">DGCA Compliant</span>
-                <a href="/services" class="font-bold text-[#0071E3] hover:underline inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Detailed Specs &rarr;
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 5. WORKFLOW (Sequential Engineering Flow) -->
-    <section class="py-28 px-5 sm:px-8 bg-[#F5F5F7] border-b border-black/[0.06]">
-      <div class="max-w-7xl mx-auto space-y-16">
-        
-        <div class="text-center max-w-3xl mx-auto space-y-3 reveal-up">
-          <span class="text-xs font-mono font-bold text-[#0071E3] uppercase tracking-wider">Process Pipeline</span>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-[#1D1D1F] tracking-tight">From Airspace to CAD in Four Steps</h2>
-          <p class="text-[#6E6E73] text-base leading-relaxed">Systematic data collection, geodetic verification, and automated cloud computing.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {workflow.map((w) => (
-            <div class="workflow-card p-8 rounded-3xl bg-white border border-black/[0.05] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <span class="text-3xl font-mono font-black text-[#D2D2D7]">{w.step}</span>
-                <h3 class="text-lg font-bold text-[#1D1D1F] mt-5 tracking-tight">{w.title}</h3>
-                <p class="text-xs sm:text-sm text-[#6E6E73] mt-2.5 leading-relaxed">{w.desc}</p>
-              </div>
-              <div class="mt-8 pt-4 border-t border-black/[0.05] flex items-center gap-2 text-[11px] font-mono text-[#0071E3] font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#0071E3]"></span>
-                STAGE QA CERTIFIED
-              </div>
+        <div class="lg:col-span-5">
+          <div class="lg:sticky lg:top-28 space-y-4">
+            <span class="reveal-up block text-[11px] font-mono font-semibold text-[#0052B4] uppercase tracking-[0.18em]">[ 06 ] Execution Pipeline</span>
+            <h2 class="reveal-up text-3xl sm:text-5xl font-extrabold text-[#141412] tracking-[-0.035em] leading-[1.08]">From River Survey to Signed Dossier</h2>
+            <p class="reveal-up text-[#5A5852] text-base leading-relaxed">Four systematic engineering stages assuring millimeter consistency and department approval.</p>
+            <div class="reveal-up pt-4 border-t border-[#141412]/12 text-[11px] font-mono text-[#78756E] uppercase tracking-[0.14em]">
+              SOI GTS → BATHYMETRY → HEC-RAS 2D → GAT APPROVAL
             </div>
-          ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 relative pl-8 sm:pl-12">
+          <div class="absolute left-0 top-0 bottom-0 w-[2px] bg-[#141412]/12">
+            <div id="workflow-progress" class="w-full h-full origin-top bg-[#0052B4]" style="transform: scaleY(0)"></div>
+          </div>
+
+          <div class="space-y-8 sm:space-y-12">
+            {workflow.map((w) => (
+              <div class="workflow-step p-8 sm:p-10 rounded-2xl bg-[#ECEAE4] border border-[#141412]/12 opacity-45 transition-[opacity,box-shadow,background-color,border-color] duration-500">
+                <div class="flex items-center justify-between">
+                  <span class="text-4xl font-mono font-extrabold text-[#9A968D] workflow-num transition-colors duration-500">{w.step}</span>
+                  <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#78756E]">STAGE {w.step} / 04</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-[#141412] mt-5 tracking-tight">{w.title}</h3>
+                <p class="text-sm sm:text-base text-[#5A5852] mt-3 leading-relaxed">{w.desc}</p>
+                <div class="mt-8 pt-4 border-t border-[#141412]/10 flex items-center gap-2 text-[11px] font-mono text-[#0052B4] font-semibold tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0052B4]"></span>
+                  STAGE QA CERTIFIED
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>
     </section>
 
-    <!-- 6. CALL TO ACTION (Apple Sleek Studio Card) -->
-    <section class="py-28 px-5 sm:px-8 bg-white relative overflow-hidden">
-      <div class="max-w-5xl mx-auto rounded-3xl p-10 sm:p-16 border border-black/[0.08] bg-gradient-to-b from-[#F5F5F7] to-white text-center space-y-8 shadow-[0_20px_50px_rgba(0,0,0,0.05)] reveal-up relative">
-        <!-- Accent Glow Inside Card -->
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#0071E3]/10 blur-[100px] rounded-full pointer-events-none"></div>
+    <!-- 10. CALL TO ACTION -->
+    <section class="py-24 sm:py-32 px-5 sm:px-8 bg-[#ECEAE4] relative overflow-hidden">
+      <div class="cta-card max-w-5xl mx-auto rounded-2xl p-10 sm:p-16 border border-[#141412]/16 bg-[#F6F5F1] arch-grid-bg text-center space-y-7 shadow-[0_24px_60px_rgba(20,20,18,0.07)] relative overflow-hidden">
+        <!-- Subtle corner registration crosshairs -->
+        <span class="absolute top-4 left-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+        <span class="absolute top-4 right-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+        <span class="absolute bottom-4 left-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+        <span class="absolute bottom-4 right-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
 
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-black/[0.06] text-xs font-mono text-[#0071E3] font-bold shadow-2xs">
-          READY FOR FLIGHT PLANNING
+        <div class="cta-glow absolute -top-28 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-[#0052B4]/10 blur-[110px] rounded-full pointer-events-none"></div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#E3E0D8] border border-[#141412]/12 text-[11px] font-mono text-[#0052B4] font-semibold uppercase tracking-[0.16em] relative">
+          Government & Private Consultancy
         </div>
 
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-[#1D1D1F] tracking-[-0.03em]">
-          Ready to map your next worksite?
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-[#141412] tracking-[-0.035em] leading-[1.08] relative">
+          Commission a Hydrology or Dam Safety Study
         </h2>
 
-        <p class="text-[#6E6E73] text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-          Upload your KML/KMZ project boundary or request an on-site survey crew. Our geodesy engineers calculate flight lines and dispatch formal proposals within 24 hours.
+        <p class="text-[#5A5852] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed relative">
+          Submit your river basin coordinates, dam specifications, or municipal flood demarcations. Our hydrologists and geomatics engineers review scope requirements and issue formal proposals within 24 hours.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <a href="/contact" class="w-full sm:w-auto px-9 py-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] active:scale-[0.98] text-white font-semibold text-sm transition-all shadow-[0_4px_14px_rgba(0,113,227,0.3)] hover:shadow-[0_6px_20px_rgba(0,113,227,0.4)]">
-            Submit KML / Request Quote
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative">
+          <a href="/contact" data-magnetic class="w-full sm:w-auto px-9 py-4 rounded-full bg-[#141412] hover:bg-[#0052B4] active:scale-[0.98] text-[#F6F5F1] font-semibold text-sm transition-colors shadow-[0_8px_24px_rgba(20,20,18,0.18)]">
+            Submit Study Parameters / Request Quote
           </a>
-          <a href="/projects" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-[#F5F5F7] active:scale-[0.98] border border-black/[0.08] text-[#1D1D1F] font-semibold text-sm transition-all shadow-2xs">
-            Explore Project Case Studies &rarr;
+          <a href="/services" data-magnetic class="w-full sm:w-auto px-8 py-4 rounded-full bg-[#E3E0D8] hover:bg-[#DDD9CE] active:scale-[0.98] border border-[#141412]/15 text-[#141412] font-semibold text-sm transition-colors">
+            Review Technical Specs &rarr;
           </a>
         </div>
       </div>
@@ -466,109 +750,503 @@ const platformMetrics = [
   </div>
 </Layout>
 
+<style is:global>
+  /* Lenis recommended base styles */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  /* Subtle warm architectural paper grain (108.supply tactile finish) */
+  .paper-grain {
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Faint engineering coordinate grid for editorial bands */
+  .arch-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Words for the scrubbed text reveal */
+  #scrub-text .word { display: inline-block; opacity: 0.18; will-change: opacity; }
+
+  /* Workflow active state */
+  .workflow-step.is-active {
+    opacity: 1;
+    background-color: #FFFFFF;
+    border-color: rgba(0, 82, 180, 0.35);
+    box-shadow: 0 18px 42px rgba(20, 20, 18, 0.07);
+  }
+  .workflow-step.is-active .workflow-num { color: #0052B4; }
+
+  /* Hover list: dim siblings */
+  #hover-list:hover .hover-row { opacity: 0.38; }
+  #hover-list .hover-row { transition: opacity 0.35s ease; }
+  #hover-list:hover .hover-row:hover { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee, .drift-row { transform: none !important; }
+  }
+</style>
+
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const initAnimations = () => {
-    // 1. Hero Content Staggered Entrance
-    gsap.from('.hero-anim', {
-      y: 28,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity'
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  let lenis: Lenis | null = null;
+
+  // ───────────────── 1. SMOOTH SCROLL (Lenis ⇄ ScrollTrigger) ─────────────────
+  const initSmoothScroll = () => {
+    if (reduceMotion) return;
+
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.4
     });
 
-    // 2. Numerical Telemetry Counters
-    const counters = document.querySelectorAll('.counter');
-    counters.forEach((counter) => {
-      const target = parseFloat(counter.getAttribute('data-target') || '0');
-      const isDecimal = target % 1 !== 0;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis!.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Anchor links use Lenis for smooth in-page scrolling
+    document.querySelectorAll<HTMLAnchorElement>('a[data-scroll-to], a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href.length < 2 || !href.startsWith('#')) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        lenis!.scrollTo(target as HTMLElement, { offset: -20, duration: 1.4 });
+      });
+    });
+  };
+
+  // ───────────────── 2. HERO ─────────────────
+  const initHero = () => {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    tl.from('.hero-media video', { scale: 1.2, duration: 2, ease: 'power2.out' }, 0)
+      .from('.line-inner', { yPercent: 110, duration: 1.1, stagger: 0.12 }, 0.1)
+      .from('.hero-anim', {
+        y: 28,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.1,
+        clearProps: 'transform,opacity'
+      }, 0.3);
+
+    if (reduceMotion) return;
+
+    // Parallax / fade as the hero scrolls away
+    gsap.to('.hero-media', {
+      yPercent: 18,
+      scale: 1.08,
+      ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.hero-content', {
+      yPercent: -12,
+      opacity: 0.2,
+      ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 20%', scrub: true }
+    });
+  };
+
+  // ───────────────── 3. SCROLL PROGRESS BAR ─────────────────
+  const initProgress = () => {
+    gsap.to('#scroll-progress', {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.2 }
+    });
+  };
+
+  // ───────────────── 4. MARQUEE (infinite, speeds up with scroll velocity) ─────────────────
+  const initMarquees = () => {
+    if (reduceMotion) return;
+
+    document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((el) => {
+      const group = el.querySelector<HTMLElement>('.marquee-group');
+      if (!group) return;
+
+      const speed = parseFloat(el.dataset.speed || '58'); // px per second
+      let x = 0;
+      let boost = 0;
+      let paused = false;
+
+      el.addEventListener('mouseenter', () => (paused = true));
+      el.addEventListener('mouseleave', () => (paused = false));
 
       ScrollTrigger.create({
+        trigger: el,
+        start: 'top bottom',
+        end: 'bottom top',
+        onUpdate: (self) => {
+          boost = gsap.utils.clamp(-8, 8, self.getVelocity() / 300);
+        }
+      });
+
+      gsap.ticker.add((_t, deltaMs) => {
+        const dt = deltaMs / 1000;
+        boost *= 0.92;
+        const v = paused ? 0 : speed + Math.abs(boost) * 40;
+        x -= v * dt;
+        const w = group.offsetWidth;
+        if (w > 0 && x <= -w) x += w;
+        gsap.set(el, { x });
+      });
+    });
+  };
+
+  // ───────────────── 5. SCRUBBED WORD REVEAL ─────────────────
+  const initScrubText = () => {
+    const el = document.getElementById('scrub-text');
+    if (!el) return;
+
+    const text = el.textContent?.trim() || '';
+    el.setAttribute('aria-label', text);
+    el.innerHTML = text
+      .split(/\s+/)
+      .map((w) => `<span class="word" aria-hidden="true">${w}</span>`)
+      .join(' ');
+
+    const words = el.querySelectorAll('.word');
+    if (reduceMotion) {
+      gsap.set(words, { opacity: 1 });
+      return;
+    }
+
+    gsap.to(words, {
+      opacity: 1,
+      stagger: 0.1,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true }
+    });
+  };
+
+  // ───────────────── 6. COUNTERS ─────────────────
+  const initCounters = () => {
+    document.querySelectorAll<HTMLElement>('.counter').forEach((counter) => {
+      const target = parseFloat(counter.dataset.target || '0');
+      const decimals = parseInt(counter.dataset.decimals || '0', 10);
+      const fmt = (n: number) =>
+        n.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+
+      if (reduceMotion) {
+        counter.textContent = fmt(target);
+        return;
+      }
+
+      const state = { v: 0 };
+      ScrollTrigger.create({
         trigger: counter,
-        start: 'top 85%',
+        start: 'top 88%',
         once: true,
         onEnter: () => {
-          gsap.to(counter, {
-            innerHTML: target,
+          gsap.to(state, {
+            v: target,
             duration: 1.8,
             ease: 'power2.out',
-            snap: { innerHTML: isDecimal ? 0.1 : 1 },
-            onUpdate: function () {
-              if (isDecimal) {
-                counter.innerHTML = Number(counter.innerHTML).toFixed(1);
-              }
-            }
+            onUpdate: () => (counter.textContent = fmt(state.v)),
+            onComplete: () => (counter.textContent = fmt(target))
           });
         }
       });
     });
+  };
 
-    // 3. Staggered ScrollTrigger Card Reveals
-    const animateSection = (selector: string) => {
-      const elements = document.querySelectorAll(selector);
-      if (!elements.length) return;
+  // ───────────────── 7. REVEALS (each element triggers on its own) ─────────────────
+  const initReveals = () => {
+    if (reduceMotion) return;
 
-      gsap.from(elements, {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: elements[0],
-          start: 'top 88%',
-          once: true
+    gsap.set('.reveal-up', { y: 36, opacity: 0 });
+    ScrollTrigger.batch('.reveal-up', {
+      start: 'top 90%',
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        })
+    });
+
+    gsap.set('.batch-card, .metric-card', { y: 50, opacity: 0 });
+    ScrollTrigger.batch('.batch-card, .metric-card', {
+      start: 'top 92%',
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        })
+    });
+
+    // Subtle parallax on Flagship Hydrology collage background
+    const hydroBg = document.querySelector<HTMLElement>('.hydrology-bg-img');
+    if (hydroBg) {
+      gsap.fromTo(
+        hydroBg,
+        { yPercent: -5 },
+        {
+          yPercent: 5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hydrology-services',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
         }
+      );
+    }
+
+    // Hover list rows slide in
+    gsap.set('.hover-row', { y: 40, opacity: 0 });
+    ScrollTrigger.batch('.hover-row', {
+      start: 'top 92%',
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        })
+    });
+
+    // CTA card scales in; glow drifts
+    gsap.from('.cta-card', {
+      y: 60,
+      scale: 0.96,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.cta-card', start: 'top 88%', once: true }
+    });
+    gsap.to('.cta-glow', {
+      y: 80,
+      ease: 'none',
+      scrollTrigger: { trigger: '.cta-card', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  };
+
+  // ───────────────── 8. DRIFT GALLERY ─────────────────
+  const initDrift = () => {
+    if (reduceMotion) return;
+
+    document.querySelectorAll<HTMLElement>('.drift-row').forEach((row) => {
+      const dir = parseFloat(row.dataset.dir || '-1');
+      const distance = () => Math.max(0, row.scrollWidth - window.innerWidth);
+      gsap.fromTo(
+        row,
+        { x: () => (dir < 0 ? 0 : -distance()) },
+        {
+          x: () => (dir < 0 ? -distance() : 0),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: row.parentElement,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+            invalidateOnRefresh: true
+          }
+        }
+      );
+    });
+  };
+
+  // ───────────────── 9. HOVER LIST + CURSOR-FOLLOW PREVIEW ─────────────────
+  const initHoverList = () => {
+    if (!isDesktop || reduceMotion) return;
+
+    const preview = document.getElementById('cursor-preview') as HTMLElement | null;
+    const img = document.getElementById('cursor-preview-img') as HTMLImageElement | null;
+    const list = document.getElementById('hover-list');
+    if (!preview || !img || !list) return;
+
+    const xTo = gsap.quickTo(preview, 'x', { duration: 0.6, ease: 'power3' });
+    const yTo = gsap.quickTo(preview, 'y', { duration: 0.6, ease: 'power3' });
+
+    window.addEventListener('mousemove', (e) => {
+      xTo(e.clientX + 28);
+      yTo(e.clientY - 110);
+    });
+
+    list.querySelectorAll<HTMLElement>('.hover-row').forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        const src = row.dataset.img;
+        if (src && img.getAttribute('src') !== src) img.setAttribute('src', src);
+        gsap.to(preview, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' });
       });
-    };
+      row.addEventListener('mouseleave', () => {
+        gsap.to(preview, { opacity: 0, scale: 0.75, duration: 0.35, ease: 'power3.in' });
+      });
+    });
+  };
 
-    animateSection('.reveal-up');
-    animateSection('.metric-card');
-    animateSection('.service-card');
-    animateSection('.workflow-card');
-
-    // 4. Interactive Deliverables Tab Switching Logic
-    const tabs = document.querySelectorAll('.deliverable-tab');
-    const previews = document.querySelectorAll('.deliverable-preview');
+  // ───────────────── 10. DELIVERABLES TABS ─────────────────
+  const initTabs = () => {
+    const tabs = document.querySelectorAll<HTMLElement>('.deliverable-tab');
+    const previews = document.querySelectorAll<HTMLElement>('.deliverable-preview');
+    const activeCls = ['bg-[#F6F5F1]', 'border-[#0052B4]', 'shadow-[0_14px_32px_rgba(20,20,18,0.08)]', 'ring-1', 'ring-[#0052B4]/30'];
+    const idleCls = ['bg-[#E3E0D8]/65', 'border-[#141412]/12', 'hover:bg-[#F6F5F1]', 'hover:border-[#141412]/25'];
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const targetId = tab.getAttribute('data-target');
+        const targetId = tab.dataset.target;
 
         tabs.forEach((t) => {
-          t.classList.remove('bg-white', 'border-[#0071E3]', 'shadow-[0_12px_32px_rgba(0,113,227,0.12)]', 'ring-2', 'ring-[#0071E3]/20');
-          t.classList.add('bg-white/70', 'border-black/[0.06]');
+          t.classList.remove(...activeCls);
+          t.classList.add(...idleCls);
+          t.setAttribute('aria-pressed', 'false');
         });
-
-        tab.classList.remove('bg-white/70', 'border-black/[0.06]');
-        tab.classList.add('bg-white', 'border-[#0071E3]', 'shadow-[0_12px_32px_rgba(0,113,227,0.12)]', 'ring-2', 'ring-[#0071E3]/20');
+        tab.classList.remove(...idleCls);
+        tab.classList.add(...activeCls);
+        tab.setAttribute('aria-pressed', 'true');
 
         previews.forEach((prev) => {
+          const vid = prev.querySelector('video');
           if (prev.id === `preview-${targetId}`) {
-            gsap.to(prev, { opacity: 1, duration: 0.45, zIndex: 10 });
-            const vid = prev.querySelector('video');
-            if (vid) vid.play();
+            gsap.to(prev, { opacity: 1, duration: 0.5, zIndex: 10 });
+            vid?.play().catch(() => {});
           } else {
-            gsap.to(prev, { opacity: 0, duration: 0.45, zIndex: 0 });
+            gsap.to(prev, {
+              opacity: 0,
+              duration: 0.5,
+              zIndex: 0,
+              onComplete: () => vid?.pause()
+            });
           }
         });
       });
     });
+  };
+
+  // ───────────────── 11. WORKFLOW STEPS ─────────────────
+  const initWorkflow = () => {
+    const steps = document.querySelectorAll<HTMLElement>('.workflow-step');
+    if (!steps.length) return;
+
+    steps.forEach((step) => {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 62%',
+        end: 'bottom 38%',
+        toggleClass: { targets: step, className: 'is-active' }
+      });
+    });
+
+    if (reduceMotion) return;
+
+    gsap.to('#workflow-progress', {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: steps[0].parentElement,
+        start: 'top 60%',
+        end: 'bottom 55%',
+        scrub: true
+      }
+    });
+  };
+
+  // ───────────────── 12. MAGNETIC BUTTONS ─────────────────
+  const initMagnetic = () => {
+    if (!isDesktop || reduceMotion) return;
+
+    document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+      const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.6)' });
+      const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.6)' });
+
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        xTo((e.clientX - (r.left + r.width / 2)) * 0.25);
+        yTo((e.clientY - (r.top + r.height / 2)) * 0.35);
+      });
+      el.addEventListener('mouseleave', () => {
+        xTo(0);
+        yTo(0);
+      });
+    });
+  };
+
+  // ───────────────── 13. CARD TILT ─────────────────
+  const initTilt = () => {
+    if (!isDesktop || reduceMotion) return;
+
+    document.querySelectorAll<HTMLElement>('.tilt-card').forEach((card) => {
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
+      card.addEventListener('mousemove', (e) => {
+        gsap.set(card, { transformPerspective: 900 });
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        ry(px * 5);
+        rx(-py * 5);
+      });
+      card.addEventListener('mouseleave', () => {
+        rx(0);
+        ry(0);
+      });
+    });
+  };
+
+  // ───────────────── BOOT ─────────────────
+  const boot = () => {
+    initSmoothScroll();
+    initHero();
+    initProgress();
+    initMarquees();
+    initScrubText();
+    initCounters();
+    initReveals();
+    initDrift();
+    initHoverList();
+    initTabs();
+    initWorkflow();
+    initMagnetic();
+    initTilt();
 
     ScrollTrigger.refresh();
   };
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    initAnimations();
+    boot();
   } else {
-    document.addEventListener('DOMContentLoaded', initAnimations);
+    document.addEventListener('DOMContentLoaded', boot);
   }
   window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  // Astro view transitions / HMR cleanup
+  document.addEventListener('astro:before-swap', () => {
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+    lenis?.destroy();
+    lenis = null;
+  });
 </script>

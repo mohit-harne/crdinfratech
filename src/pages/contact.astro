@@ -3,181 +3,270 @@ import Layout from '../layouts/Layout.astro';
 
 const offices = [
   {
+    code: 'HQ-01',
     type: 'Head Office',
     city: 'Yavatmal',
     address: 'Basweshwar Nagar, Darwha Road, Yavatmal, Maharashtra',
     state: 'Maharashtra',
     tag: 'Primary Geodetic Station',
-    mapQuery: 'Basweshwar+Nagar,+Darwha+Road,+Yavatmal,+Maharashtra'
+    mapQuery: 'Basweshwar+Nagar,+Darwha+Road,+Yavatmal,+Maharashtra',
+    embedSrc: 'https://maps.google.com/maps?q=Basweshwar+Nagar,+Darwha+Road,+Yavatmal,+Maharashtra&t=m&z=14&ie=UTF8&iwloc=&output=embed'
   },
   {
+    code: 'BR-02',
     type: 'Branch Office',
     city: 'Nagpur',
     address: 'Plot No.43, Manish Nagar, Nagpur, Maharashtra',
     state: 'Maharashtra',
     tag: 'Regional Tech Operations',
-    mapQuery: 'Plot+No+43,+Manish+Nagar,+Nagpur,+Maharashtra'
+    mapQuery: 'Plot+No+43,+Manish+Nagar,+Nagpur,+Maharashtra',
+    embedSrc: 'https://maps.google.com/maps?q=Manish+Nagar,+Nagpur,+Maharashtra&t=m&z=14&ie=UTF8&iwloc=&output=embed'
   }
 ];
 
 const directContacts = [
   {
+    code: 'MAIL',
     label: 'Official Email',
     value: 'crdinfratech1@gmail.com',
     href: 'mailto:crdinfratech1@gmail.com',
     note: 'Inquiries, RFP & KML briefs'
   },
   {
+    code: 'TEL',
     label: 'Direct Phone / WhatsApp',
     value: '+91 77210 48821',
     href: 'tel:+917721048821',
     note: 'Mon – Sat: 08:30 – 19:30 IST'
   }
 ];
+
+const dispatchHighlights = [
+  { code: 'SL-01', value: '24 HR', label: 'Quote & Feasibility Dispatch' },
+  { code: 'SL-02', value: 'DGCA', label: 'Airspace Clearance Managed' },
+  { code: 'SL-03', value: '±12mm', label: 'SOI Datum RMS Spec Ready' }
+];
 ---
 
 <Layout title="Contact Us & Request Survey Quotation | CRD Infratech">
-  <div class="relative z-10 bg-[#FAFAFC] text-[#0F172A] antialiased selection:bg-[#0284C7] selection:text-white min-h-screen">
-    
-    <!-- Header Section with Engineering Grid & Ambient Glow -->
-    <section class="relative pt-28 pb-16 px-5 sm:px-8 overflow-hidden border-b border-slate-200/80">
-      <!-- Blueprint Grid Background -->
-      <div class="absolute inset-0 bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:28px_28px] opacity-70 pointer-events-none"></div>
-      
-      <!-- Cyan/Sky Soft Glow -->
-      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[300px] bg-gradient-to-tr from-[#0284C7]/10 via-[#0EA5E9]/10 to-transparent blur-[120px] rounded-full pointer-events-none"></div>
+  <!-- Subtle warm architectural paper grain overlay -->
+  <div class="paper-grain fixed inset-0 z-[80] pointer-events-none" aria-hidden="true"></div>
 
-      <div class="max-w-7xl mx-auto relative z-10 text-center space-y-4">
-        <div class="contact-header inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-800">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-[#0284C7] font-mono font-bold">DISPATCH & GEODESY</span>
-          <span class="text-slate-300">|</span>
-          <span class="text-slate-600">CRD Infratech Engineering Support</span>
+  <!-- Scroll progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[100] pointer-events-none bg-[#141412]/10">
+    <div id="scroll-progress" class="h-full w-full origin-left bg-[#0052B4]" style="transform: scaleX(0)"></div>
+  </div>
+
+  <div class="relative z-10 bg-[#ECEAE4] text-[#141412] antialiased selection:bg-[#0052B4] selection:text-[#F6F5F1] min-h-screen overflow-x-clip">
+
+    <!-- 1. ARCHITECTURAL EDITORIAL HERO -->
+    <section class="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-5 sm:px-8 bg-[#ECEAE4] arch-grid-bg border-b border-[#141412]/14 overflow-hidden">
+      <div class="max-w-7xl mx-auto relative z-10">
+
+        <!-- Top Index Hairline Strip -->
+        <div class="contact-header flex items-center justify-between gap-4 pb-5 mb-10 border-b border-[#141412]/14 text-[11px] font-mono uppercase tracking-[0.18em]">
+          <div class="inline-flex items-center gap-2.5 text-[#141412] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span class="text-[#0052B4]">[ 00 ] Dispatch &amp; Geodesy</span>
+          </div>
+          <div class="hidden sm:inline-flex items-center gap-2 text-[#5A5852]">
+            <span>OPS DESK</span>
+            <span class="text-[#141412]/25">|</span>
+            <span id="contact-ist-clock" class="font-semibold text-[#141412] tabular-nums">--:-- IST</span>
+          </div>
         </div>
 
-        <h1 class="contact-header text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#0F172A]">
-          Deploy a <span class="bg-gradient-to-r from-[#0284C7] via-[#0284C7] to-[#0369A1] bg-clip-text text-transparent">Survey Mission.</span>
-        </h1>
+        <!-- Split Headline + Intro -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="text-4xl sm:text-6xl xl:text-[4.4rem] font-extrabold tracking-[-0.04em] leading-[1.05] text-[#141412]">
+              <span class="line-mask block overflow-hidden pb-1">
+                <span class="line-inner block">Deploy a</span>
+              </span>
+              <span class="line-mask block overflow-hidden pb-2">
+                <span class="line-inner block text-[#0052B4]">Survey Mission.</span>
+              </span>
+            </h1>
+          </div>
 
-        <p class="contact-header text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          Submit project coordinates, expected accuracy (GSD), or site parameters. Our geomatics team reviews your parameters and delivers flight feasibility within 24 hours.
-        </p>
-
-        <!-- Technical Status Bar -->
-        <div class="contact-header pt-4 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-500">
-          <div><strong class="text-slate-900 font-bold">24 HR</strong> QUOTE DISPATCH</div>
-          <div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
-          <div><strong class="text-slate-900 font-bold">DGCA</strong> AIRSPACE CLEARED</div>
-          <div class="w-1.5 h-1.5 bg-slate-300 rounded-full"></div>
-          <div><strong class="text-slate-900 font-bold">±12mm</strong> RMS SPEC READY</div>
+          <div class="contact-header lg:col-span-4 space-y-4 pb-1">
+            <p class="text-sm sm:text-base text-[#5A5852] leading-relaxed">
+              Submit project coordinates, expected accuracy (GSD), or site parameters. Our geomatics team reviews your scope and delivers flight feasibility within 24 hours.
+            </p>
+            <div class="flex items-center gap-2 text-[11px] font-mono text-[#141412]">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              <span>Direct WhatsApp &amp; Email Engineering Desk Active</span>
+            </div>
+          </div>
         </div>
+
+        <!-- Hairline-Joined Technical Status Strip -->
+        <div class="contact-header mt-12 grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#141412]/14 border border-[#141412]/14 rounded-2xl overflow-hidden shadow-[0_1px_0_rgba(255,255,255,0.65)]">
+          {dispatchHighlights.map((item) => (
+            <div class="p-6 sm:p-7 bg-[#F6F5F1] hover:bg-[#ECEAE4]/85 transition-colors duration-300 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#78756E]">{item.code}</div>
+                <div class="text-xs sm:text-sm font-semibold text-[#5A5852] mt-1">{item.label}</div>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#0052B4] tracking-tight shrink-0">
+                {item.value}
+              </div>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
 
-    <!-- Main Content Grid -->
-    <section class="py-16 sm:py-20 px-5 sm:px-8 max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        
-        <!-- Left: Mission Request Form (Light Propeller Card) -->
-        <div class="contact-card lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 shadow-xl shadow-slate-900/5">
-          <div class="flex items-center justify-between pb-6 mb-6 border-b border-slate-100">
+    <!-- 2. MAIN MISSION DISPATCH & OPERATIONS GRID -->
+    <section class="py-16 sm:py-24 px-5 sm:px-8 bg-[#ECEAE4]">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left: Mission Request Dossier Form -->
+        <div class="contact-card lg:col-span-7 bg-[#F6F5F1] rounded-2xl border border-[#141412]/16 p-7 sm:p-10 shadow-[0_24px_60px_rgba(20,20,18,0.07)] relative overflow-hidden">
+          <!-- Corner registration crosshairs -->
+          <span class="absolute top-3.5 left-4 font-mono text-[11px] text-[#141412]/30 select-none" aria-hidden="true">+</span>
+          <span class="absolute top-3.5 right-4 font-mono text-[11px] text-[#141412]/30 select-none" aria-hidden="true">+</span>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-[#141412]/14">
             <div>
-              <h2 class="text-xl font-bold text-[#0F172A]">Request Geodetic Proposal</h2>
-              <p class="text-xs text-slate-500 mt-0.5 font-mono">FORM ID: CRD-RFP-2026</p>
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-[#0052B4] block mb-1">
+                [ 01 ] Mission Parameters
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#141412] tracking-tight">
+                Request Geodetic Proposal
+              </h2>
             </div>
-            <span class="text-[11px] font-mono text-[#0284C7] bg-[#0284C7]/10 px-2.5 py-1 rounded-full font-semibold border border-[#0284C7]/20">
-              DIRECT DISPATCH
+            <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-900 bg-[#E3E0D8] px-3 py-1.5 rounded-md font-semibold border border-[#141412]/12 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+              WhatsApp Connect
             </span>
           </div>
 
-          <form class="space-y-6" onsubmit="event.preventDefault(); alert('Inquiry logged successfully. A CRD Infratech geomatics engineer will contact you.');">
+          <form id="contactForm" class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">Full Name *</label>
-                <input 
-                  type="text" 
-                  required 
-                  placeholder="e.g. Rahul Sharma" 
-                  class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] transition-all" 
+                <label for="fullName" class="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#141412] font-semibold mb-2">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  required
+                  placeholder="e.g. Rahul Sharma"
+                  class="w-full bg-[#ECEAE4]/80 border border-[#141412]/16 rounded-xl px-4 py-3 text-sm text-[#141412] placeholder-[#78756E] focus:outline-none focus:bg-white focus:border-[#0052B4] focus:ring-1 focus:ring-[#0052B4] transition-all"
                 />
               </div>
               <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">Corporate Email *</label>
-                <input 
-                  type="email" 
-                  required 
-                  placeholder="rahul@company.com" 
-                  class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] transition-all" 
+                <label for="email" class="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#141412] font-semibold mb-2">
+                  Corporate Email *
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  required
+                  placeholder="rahul@company.com"
+                  class="w-full bg-[#ECEAE4]/80 border border-[#141412]/16 rounded-xl px-4 py-3 text-sm text-[#141412] placeholder-[#78756E] focus:outline-none focus:bg-white focus:border-[#0052B4] focus:ring-1 focus:ring-[#0052B4] transition-all"
                 />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">Contact Number *</label>
-                <input 
-                  type="tel" 
-                  required 
-                  placeholder="+91 98765 43210" 
-                  class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] transition-all" 
+                <label for="phone" class="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#141412] font-semibold mb-2">
+                  Contact Number *
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  required
+                  placeholder="+91 98765 43210"
+                  class="w-full bg-[#ECEAE4]/80 border border-[#141412]/16 rounded-xl px-4 py-3 text-sm text-[#141412] placeholder-[#78756E] focus:outline-none focus:bg-white focus:border-[#0052B4] focus:ring-1 focus:ring-[#0052B4] transition-all"
                 />
               </div>
               <div>
-                <label class="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">Survey Discipline *</label>
-                <select class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] transition-all font-sans cursor-pointer">
-                  <option>Drone LiDAR & Photogrammetry</option>
-                  <option>DGPS / RTK Geodetic Control</option>
-                  <option>Highway & Rail Alignment Topography</option>
-                  <option>Subsurface Utility Mapping (GPR)</option>
-                  <option>Bathymetric River & Reservoir Sounding</option>
-                  <option>3D Laser SLAM & As-Built BIM</option>
+                <label for="discipline" class="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#141412] font-semibold mb-2">
+                  Survey Discipline *
+                </label>
+                <select
+                  id="discipline"
+                  class="w-full bg-[#ECEAE4]/80 border border-[#141412]/16 rounded-xl px-4 py-3 text-sm text-[#141412] focus:outline-none focus:bg-white focus:border-[#0052B4] focus:ring-1 focus:ring-[#0052B4] transition-all font-sans cursor-pointer"
+                >
+                  <option value="Hydrological Studies & Flood Estimation">Hydrological Studies &amp; Flood Estimation</option>
+                  <option value="Red Line & Blue Line Survey (Cadastral Superimposition)">Red Line &amp; Blue Line Survey (Cadastral Superimposition)</option>
+                  <option value="Emergency Action Plan (EAP) for Dams">Emergency Action Plan (EAP) for Dams</option>
+                  <option value="Dam Backwater Study & Submergence">Dam Backwater Study &amp; Submergence</option>
+                  <option value="Drone LiDAR & Photogrammetry">Drone LiDAR &amp; Photogrammetry</option>
+                  <option value="DGPS / RTK Geodetic Control">DGPS / RTK Geodetic Control</option>
+                  <option value="Highway & Rail Alignment Topography">Highway &amp; Rail Alignment Topography</option>
+                  <option value="Subsurface Utility Mapping (GPR)">Subsurface Utility Mapping (GPR)</option>
+                  <option value="Bathymetric River & Reservoir Sounding">Bathymetric River &amp; Reservoir Sounding</option>
+                  <option value="3D Laser SLAM & As-Built BIM">3D Laser SLAM &amp; As-Built BIM</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">Project Site Coordinates / Location</label>
-              <input 
-                type="text" 
-                placeholder="e.g. 20.4037° N, 78.1250° E or Area (Hectares / Km)" 
-                class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] transition-all font-mono text-xs" 
+              <label for="location" class="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#141412] font-semibold mb-2">
+                Project Site Coordinates / Location
+              </label>
+              <input
+                type="text"
+                id="location"
+                placeholder="e.g. 20.4037° N, 78.1250° E or Area (Hectares / Km / Gat No.)"
+                class="w-full bg-[#ECEAE4]/80 border border-[#141412]/16 rounded-xl px-4 py-3 text-xs font-mono text-[#141412] placeholder-[#78756E] focus:outline-none focus:bg-white focus:border-[#0052B4] focus:ring-1 focus:ring-[#0052B4] transition-all"
               />
             </div>
 
             <div>
-              <label class="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">Deliverable Requirements & Scope</label>
-              <textarea 
-                rows="4" 
-                placeholder="Specify target GSD (e.g. ≤ 1.2 cm/px), required formats (.DWG, .LAS, .GeoTIFF), terrain type, and target delivery schedule..." 
-                class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7] transition-all"
+              <label for="requirements" class="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#141412] font-semibold mb-2">
+                Deliverable Requirements &amp; Scope
+              </label>
+              <textarea
+                id="requirements"
+                rows="4"
+                data-lenis-prevent
+                placeholder="Specify target GSD (e.g. ≤ 1.2 cm/px), required formats (.DWG, .LAS, .GeoTIFF), terrain type, and target delivery schedule..."
+                class="w-full bg-[#ECEAE4]/80 border border-[#141412]/16 rounded-xl px-4 py-3 text-sm text-[#141412] placeholder-[#78756E] focus:outline-none focus:bg-white focus:border-[#0052B4] focus:ring-1 focus:ring-[#0052B4] transition-all"
               ></textarea>
             </div>
 
-            <button 
-              type="submit" 
-              class="w-full py-4 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm uppercase tracking-wider shadow-md shadow-[#0284C7]/20 hover:shadow-lg hover:shadow-[#0284C7]/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Transmit Survey Brief</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
-            </button>
+            <div class="pt-2 space-y-3">
+              <button
+                type="submit"
+                data-magnetic
+                class="w-full py-4 px-6 rounded-full bg-[#141412] hover:bg-[#065F46] active:scale-[0.99] text-[#F6F5F1] font-mono font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] shadow-[0_10px_28px_rgba(20,20,18,0.18)] transition-colors duration-300 flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4 fill-emerald-400 shrink-0" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                </svg>
+                <span>Transmit Survey Brief to WhatsApp</span>
+              </button>
+              <p class="text-[11px] font-mono text-center text-[#78756E]">
+                Opens pre-formatted engineering brief directly with +91 77210 48821
+              </p>
+            </div>
           </form>
         </div>
 
-        <!-- Right: Office Locations, Direct Comms & Maps -->
+        <!-- Right: Direct Comms, Offices & Mounted Survey Map -->
         <div class="contact-card lg:col-span-5 space-y-6">
-          
-          <!-- Direct Comm Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- Direct Comm Hairline-Joined Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#141412]/14 border border-[#141412]/14 rounded-2xl overflow-hidden">
             {directContacts.map((c) => (
-              <a 
-                href={c.href} 
-                class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#0284C7] hover:shadow-md transition-all group block"
+              <a
+                href={c.href}
+                class="p-5 sm:p-6 bg-[#F6F5F1] hover:bg-[#E3E0D8]/80 transition-colors group block"
               >
-                <span class="text-[10px] font-mono uppercase tracking-widest text-[#0284C7] font-bold block">{c.label}</span>
-                <p class="text-sm font-bold text-[#0F172A] mt-1.5 group-hover:text-[#0284C7] transition-colors break-words">{c.value}</p>
-                <p class="text-[11px] text-slate-500 mt-1 font-mono">{c.note}</p>
+                <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em]">
+                  <span class="text-[#0052B4] font-semibold">{c.label}</span>
+                  <span class="text-[#78756E] group-hover:text-[#0052B4] transition-colors">&rarr;</span>
+                </div>
+                <p class="text-sm font-extrabold text-[#141412] mt-2 group-hover:text-[#0052B4] transition-colors break-words">
+                  {c.value}
+                </p>
+                <p class="text-[11px] text-[#5A5852] mt-1 font-mono">{c.note}</p>
               </a>
             ))}
           </div>
@@ -185,24 +274,24 @@ const directContacts = [
           <!-- Office Branches -->
           <div class="space-y-4">
             {offices.map((office) => (
-              <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-[#0284C7]/50 transition-all space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-slate-100 font-bold text-slate-700">
-                    {office.type}
+              <div class="p-6 rounded-2xl bg-[#F6F5F1] border border-[#141412]/14 hover:border-[#0052B4]/50 transition-colors space-y-3.5">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#141412]/10">
+                  <span class="text-[10px] font-mono uppercase tracking-[0.14em] px-2.5 py-1 rounded-md bg-[#E3E0D8] border border-[#141412]/12 font-semibold text-[#141412]">
+                    <span class="text-[#0052B4]">{office.code}</span> · {office.type}
                   </span>
-                  <span class="text-xs font-mono font-semibold text-[#0284C7]">{office.tag}</span>
+                  <span class="text-[11px] font-mono font-semibold text-[#5A5852]">{office.tag}</span>
                 </div>
                 <div>
-                  <h3 class="text-lg font-bold text-[#0F172A]">{office.city} Office</h3>
-                  <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{office.address}</p>
+                  <h3 class="text-lg font-extrabold text-[#141412] tracking-tight">{office.city} Office</h3>
+                  <p class="text-xs sm:text-sm text-[#5A5852] mt-1 leading-relaxed">{office.address}</p>
                 </div>
-                <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-slate-400">STATE: {office.state.toUpperCase()}</span>
-                  <a 
-                    href={`https://www.google.com/maps/search/?api=1&query=${office.mapQuery}`} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    class="text-xs font-semibold text-[#0284C7] hover:underline inline-flex items-center gap-1"
+                <div class="pt-3 border-t border-[#141412]/10 flex items-center justify-between text-[11px] font-mono">
+                  <span class="text-[#78756E]">STATE // {office.state.toUpperCase()}</span>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${office.mapQuery}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-[#141412] hover:text-[#0052B4] underline underline-offset-4 decoration-[#141412]/25 hover:decoration-[#0052B4] transition-colors inline-flex items-center gap-1"
                   >
                     Open in Maps &rarr;
                   </a>
@@ -211,29 +300,53 @@ const directContacts = [
             ))}
           </div>
 
-          <!-- Interactive Embedded Survey Map Frame -->
-          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-md">
-            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <!-- Mounted Survey Operations Map Plate -->
+          <div class="rounded-2xl border border-[#141412]/16 bg-[#F6F5F1] overflow-hidden shadow-[0_18px_45px_rgba(20,20,18,0.06)]">
+            <div class="px-4 py-3 bg-[#E3E0D8]/85 border-b border-[#141412]/12 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span class="text-xs font-mono font-bold text-slate-700">GEODETIC OPERATIONS BASE // MAHARASHTRA</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-[#141412]">
+                  Geodetic Base // Maharashtra
+                </span>
               </div>
-              <span class="text-[10px] font-mono text-[#0284C7] bg-[#0284C7]/10 px-2 py-0.5 rounded font-semibold">
-                SOI GRID
-              </span>
+
+              <!-- Quick Hub Focus Switcher -->
+              <div class="inline-flex items-center gap-1 bg-[#F6F5F1] p-0.5 rounded-md border border-[#141412]/12 text-[10px] font-mono">
+                <button
+                  type="button"
+                  data-map-src="https://maps.google.com/maps?q=Yavatmal+Nagpur+Maharashtra+India&t=m&z=8&ie=UTF8&iwloc=&output=embed"
+                  data-map-label="Yavatmal & Nagpur Hubs Active"
+                  class="map-focus-btn px-2 py-0.5 rounded font-semibold bg-[#141412] text-[#F6F5F1] cursor-pointer transition-colors"
+                >
+                  All
+                </button>
+                {offices.map((o) => (
+                  <button
+                    type="button"
+                    data-map-src={o.embedSrc}
+                    data-map-label={`${o.city} ${o.type} Active`}
+                    class="map-focus-btn px-2 py-0.5 rounded font-semibold text-[#5A5852] hover:text-[#141412] cursor-pointer transition-colors"
+                  >
+                    {o.city}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div class="h-64 sm:h-72 w-full relative bg-slate-100">
-              <iframe 
-                src="https://maps.google.com/maps?q=Yavatmal+Nagpur+Maharashtra+India&t=m&z=8&ie=UTF8&iwloc=&output=embed" 
-                class="w-full h-full border-0" 
-                loading="lazy"
-                title="CRD Infratech Regional Operations Map"
-              ></iframe>
+            <div class="p-2.5 bg-[#E3E0D8]/45">
+              <div class="h-64 sm:h-72 w-full relative rounded-xl overflow-hidden border border-[#141412]/14 bg-[#E3E0D8]">
+                <iframe
+                  id="ops-map-frame"
+                  src="https://maps.google.com/maps?q=Yavatmal+Nagpur+Maharashtra+India&t=m&z=8&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0 grayscale-[0.2] contrast-[1.03]"
+                  loading="lazy"
+                  title="CRD Infratech Regional Operations Map"
+                ></iframe>
 
-              <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3 py-1.5 rounded-lg text-[11px] font-mono text-slate-700 shadow-xs flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#0284C7] animate-ping"></span>
-                <span>Yavatmal & Nagpur Hubs Active</span>
+                <div class="absolute bottom-3 left-3 bg-[#F6F5F1]/95 backdrop-blur-md border border-[#141412]/16 px-3 py-1.5 rounded-md text-[10px] font-mono text-[#141412] font-semibold shadow-sm flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0052B4] animate-ping"></span>
+                  <span id="ops-map-status">Yavatmal &amp; Nagpur Hubs Active</span>
+                </div>
               </div>
             </div>
           </div>
@@ -246,35 +359,248 @@ const directContacts = [
   </div>
 </Layout>
 
+<style is:global>
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  .paper-grain {
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .arch-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+</style>
+
 <script>
   import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
 
-  const initContactAnimations = () => {
-    // Header sequence
-    gsap.from('.contact-header', {
-      y: 24,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity'
+  gsap.registerPlugin(ScrollTrigger);
+
+  let cleanupContactPage: (() => void) | null = null;
+
+  const initContactPage = () => {
+    cleanupContactPage?.();
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const ac = new AbortController();
+    const { signal } = ac;
+
+    let lenis: Lenis | null = null;
+    const tickerCallbacks: Array<(time: number, deltaMs: number) => void> = [];
+
+    // 1. Live IST Operations Clock
+    const clockEl = document.getElementById('contact-ist-clock');
+    const updateClock = () => {
+      if (!clockEl) return;
+      const ist = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date());
+      clockEl.textContent = `${ist} IST`;
+    };
+    updateClock();
+    const clockInterval = window.setInterval(updateClock, 30000);
+
+    // 2. Auto-prefill discipline or project from URL params (?service=... / ?project=...)
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service');
+    const projectParam = params.get('project');
+    const disciplineEl = document.getElementById('discipline') as HTMLSelectElement | null;
+    const reqEl = document.getElementById('requirements') as HTMLTextAreaElement | null;
+
+    if (serviceParam && disciplineEl) {
+      const serviceMap: Record<string, string> = {
+        dgps: 'DGPS / RTK Geodetic Control',
+        drone: 'Drone LiDAR & Photogrammetry',
+        ortho: 'Drone LiDAR & Photogrammetry',
+        'dtm-dsm': 'Drone LiDAR & Photogrammetry',
+        lidar: 'Drone LiDAR & Photogrammetry',
+        hydro: 'Bathymetric River & Reservoir Sounding'
+      };
+      const matched = serviceMap[serviceParam.toLowerCase()];
+      if (matched) disciplineEl.value = matched;
+    }
+
+    if (projectParam && reqEl && !reqEl.value.trim()) {
+      reqEl.value = `Reference Case Study: ${projectParam} — requesting a similar survey scope and quotation.`;
+    }
+
+    // 3. Map Hub Switcher
+    const mapFrame = document.getElementById('ops-map-frame') as HTMLIFrameElement | null;
+    const mapStatus = document.getElementById('ops-map-status');
+    const mapBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.map-focus-btn'));
+
+    mapBtns.forEach((btn) => {
+      btn.addEventListener(
+        'click',
+        () => {
+          const src = btn.dataset.mapSrc;
+          const label = btn.dataset.mapLabel;
+          if (mapFrame && src && mapFrame.src !== src) mapFrame.src = src;
+          if (mapStatus && label) mapStatus.textContent = label;
+
+          mapBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = `map-focus-btn px-2 py-0.5 rounded font-semibold cursor-pointer transition-colors ${
+              active ? 'bg-[#141412] text-[#F6F5F1]' : 'text-[#5A5852] hover:text-[#141412]'
+            }`;
+          });
+        },
+        { signal }
+      );
     });
 
-    // Cards entrance
-    gsap.from('.contact-card', {
-      y: 30,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.15,
-      ease: 'power3.out',
-      delay: 0.2,
-      clearProps: 'transform,opacity'
+    // 4. WhatsApp Direct Form Submission Handler
+    const form = document.getElementById('contactForm');
+    form?.addEventListener(
+      'submit',
+      (e) => {
+        e.preventDefault();
+
+        const fullName = (document.getElementById('fullName') as HTMLInputElement)?.value.trim() || '';
+        const email = (document.getElementById('email') as HTMLInputElement)?.value.trim() || '';
+        const phone = (document.getElementById('phone') as HTMLInputElement)?.value.trim() || '';
+        const discipline = disciplineEl?.value || '';
+        const location = (document.getElementById('location') as HTMLInputElement)?.value.trim() || 'Not specified';
+        const requirements = reqEl?.value.trim() || 'None provided';
+
+        const messageLines = [
+          `*New Project Brief — CRD Infratech*`,
+          `----------------------------------`,
+          `*Client Name:* ${fullName}`,
+          `*Phone:* ${phone}`,
+          `*Email:* ${email}`,
+          `*Discipline:* ${discipline}`,
+          `*Location / Coordinates:* ${location}`,
+          `*Deliverable Requirements & Scope:*`,
+          `${requirements}`,
+          `----------------------------------`,
+          `_Dispatched via crdinfratech.com_`
+        ];
+
+        const encodedMessage = encodeURIComponent(messageLines.join('\n'));
+        const whatsappNumber = '917721048821';
+        window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+      },
+      { signal }
+    );
+
+    // 5. GSAP + Lenis Motion Stack
+    const ctx = gsap.context(() => {
+      if (!reduceMotion) {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 1.4
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+        const rafTick = (time: number) => lenis?.raf(time * 1000);
+        gsap.ticker.add(rafTick);
+        tickerCallbacks.push(rafTick);
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      gsap.to('#scroll-progress', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.2
+        }
+      });
+
+      if (!reduceMotion) {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        tl.from('.line-inner', { yPercent: 110, duration: 1, stagger: 0.12 }, 0.08)
+          .from(
+            '.contact-header',
+            {
+              y: 24,
+              opacity: 0,
+              duration: 0.85,
+              stagger: 0.09,
+              clearProps: 'transform,opacity'
+            },
+            0.2
+          )
+          .from(
+            '.contact-card',
+            {
+              y: 34,
+              opacity: 0,
+              duration: 0.85,
+              stagger: 0.14,
+              clearProps: 'transform,opacity'
+            },
+            0.35
+          );
+      }
+
+      if (isDesktop && !reduceMotion) {
+        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+          const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.6)' });
+          const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.6)' });
+
+          el.addEventListener(
+            'mousemove',
+            (e) => {
+              const r = el.getBoundingClientRect();
+              xTo((e.clientX - (r.left + r.width / 2)) * 0.2);
+              yTo((e.clientY - (r.top + r.height / 2)) * 0.28);
+            },
+            { signal }
+          );
+          el.addEventListener(
+            'mouseleave',
+            () => {
+              xTo(0);
+              yTo(0);
+            },
+            { signal }
+          );
+        });
+      }
     });
+
+    ScrollTrigger.refresh();
+
+    cleanupContactPage = () => {
+      window.clearInterval(clockInterval);
+      ac.abort();
+      tickerCallbacks.forEach((fn) => gsap.ticker.remove(fn));
+      ctx.revert();
+      lenis?.destroy();
+      lenis = null;
+    };
   };
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    initContactAnimations();
+    initContactPage();
   } else {
-    document.addEventListener('DOMContentLoaded', initContactAnimations);
+    document.addEventListener('DOMContentLoaded', initContactPage);
   }
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  document.addEventListener('astro:after-swap', initContactPage);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupContactPage?.();
+    cleanupContactPage = null;
+  });
 </script>

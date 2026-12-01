@@ -6,6 +6,7 @@ const projects = [
     title: 'Interstate Expressway Corridor Survey',
     client: 'National Highways Infrastructure',
     tag: 'Highway & Corridor Topo',
+    sector: 'corridors',
     code: 'EXP-145K',
     scope: '145 km Drone Photogrammetry + DGPS Monumentation',
     accuracy: '±1.8 cm RMSE Horizontal · ±2.5 cm Vertical',
@@ -16,6 +17,7 @@ const projects = [
     title: '500 MW Solar Photovoltaic Park Topography',
     client: 'Clean Energy Power Grid',
     tag: 'Renewable Topo & Contours',
+    sector: 'hydrology-energy',
     code: 'SOL-500M',
     scope: '1,200 Hectares DTM Surface Model & Hydrological Runoff',
     accuracy: '±2.0 cm GSD with DSM Flow Direction Analysis',
@@ -26,6 +28,7 @@ const projects = [
     title: 'River Basin Catchment & Siltation Modeling',
     client: 'Water Resources Dept',
     tag: 'Bathymetry & Hydrography',
+    sector: 'hydrology-energy',
     code: 'RIV-320H',
     scope: 'Bathymetric Echo Sounding + UAV Shoreline DEM',
     accuracy: '0.1m Contour Interval with Capacity Curve Computations',
@@ -36,6 +39,7 @@ const projects = [
     title: 'Open-Pit Mining Stockpile & Volumetric Audit',
     client: 'Mineral & Mining Corporation',
     tag: 'Airborne LiDAR Scanning',
+    sector: 'lidar-subsurface',
     code: 'MIN-082V',
     scope: 'Dense Point Cloud Scanning & Automated Haul Road Grading',
     accuracy: '±1.2 cm Volumetric Tolerance vs Weighbridge Data',
@@ -46,6 +50,7 @@ const projects = [
     title: 'Metro Rail Viaduct Structural As-Built Twin',
     client: 'Urban Mass Transit Corporation',
     tag: '3D Terrestrial SLAM & BIM',
+    sector: 'corridors',
     code: 'MTR-28KM',
     scope: 'Millimeter-Accurate Pier & Girder Deflection Inspection',
     accuracy: 'Sub-centimeter BIM LOD 400 Alignment Delivery',
@@ -56,6 +61,7 @@ const projects = [
     title: 'Smart City Subsurface Utility SUE Mapping',
     client: 'Municipal Development Authority',
     tag: 'Underground Geophysics (GPR)',
+    sector: 'lidar-subsurface',
     code: 'SUE-064U',
     scope: 'Dual-Frequency Ground Penetrating Radar Pipe & Conduit Scan',
     accuracy: 'Up to 5.5m Depth Detection with ASCE 38-02 Quality Levels',
@@ -64,131 +70,370 @@ const projects = [
   }
 ];
 
+const filters = [
+  { id: 'all', label: 'All Deployments', count: '06' },
+  { id: 'corridors', label: 'Corridors & Rail', count: '02' },
+  { id: 'hydrology-energy', label: 'Hydrology & Energy', count: '02' },
+  { id: 'lidar-subsurface', label: 'LiDAR & Subsurface', count: '02' }
+];
+
 const summaryMetrics = [
-  { val: '150+', label: 'Deployments Across India' },
-  { val: '±1.2cm', label: 'Average Absolute RMS' },
-  { val: '100%', label: 'DGCA Flight Compliance' },
-  { val: '48h', label: 'CAD & Orthomosaic Dispatch' }
+  { code: 'DP-01', target: 150, decimals: 0, prefix: '', unit: '+', label: 'Deployments Across India' },
+  { code: 'DP-02', target: 1.2, decimals: 1, prefix: '±', unit: 'cm', label: 'Average Absolute RMS' },
+  { code: 'DP-03', target: 100, decimals: 0, prefix: '', unit: '%', label: 'DGCA Flight Compliance' },
+  { code: 'DP-04', target: 48, decimals: 0, prefix: '', unit: 'h', label: 'CAD & Orthomosaic Dispatch' }
+];
+
+const sectorMarquee = [
+  'Interstate Expressways',
+  '500 MW Solar Grids',
+  'River Basin Bathymetry',
+  'Open-Pit LiDAR Volumetrics',
+  'Metro Rail LOD 400 BIM',
+  'Smart City GPR Utility SUE',
+  'SOI Datum Linked',
+  'Civil 3D & GIS Ready'
 ];
 ---
 
 <Layout title="Projects & Field Deployments | CRD Infratech">
-  <div class="relative z-10 bg-[#FAFAFC] text-[#0F172A] antialiased selection:bg-[#0284C7] selection:text-white min-h-screen">
-    
-    <!-- Hero Header with Blueprint Grid and Cyan Backlight Glow -->
-    <section class="relative pt-28 pb-16 px-5 sm:px-8 overflow-hidden border-b border-slate-200/80">
-      <div class="absolute inset-0 bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:28px_28px] opacity-70 pointer-events-none"></div>
-      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[300px] bg-gradient-to-tr from-[#0284C7]/10 via-[#0EA5E9]/10 to-transparent blur-[120px] rounded-full pointer-events-none"></div>
+  <!-- Subtle warm architectural paper grain overlay -->
+  <div class="paper-grain fixed inset-0 z-[80] pointer-events-none" aria-hidden="true"></div>
 
-      <div class="max-w-7xl mx-auto relative z-10 text-center space-y-4">
-        <div class="projects-hero inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-800">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-[#0284C7] font-mono font-bold">CASE STUDIES</span>
-          <span class="text-slate-300">|</span>
-          <span class="text-slate-600">CRD Infratech Verified Deployments</span>
+  <!-- Scroll progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[100] pointer-events-none bg-[#141412]/10">
+    <div id="scroll-progress" class="h-full w-full origin-left bg-[#0052B4]" style="transform: scaleX(0)"></div>
+  </div>
+
+  <!-- Cursor-follow framed preview (desktop index view hover) -->
+  <div
+    id="projects-cursor-preview"
+    class="hidden lg:block fixed top-0 left-0 w-[320px] h-[215px] p-1.5 bg-[#F6F5F1] border border-[#141412]/20 rounded-xl overflow-hidden pointer-events-none z-[90] shadow-[0_28px_70px_rgba(20,20,18,0.28)] opacity-0 scale-75"
+    aria-hidden="true"
+  >
+    <div class="w-full h-full rounded-lg overflow-hidden bg-[#141412]">
+      <img id="projects-cursor-preview-img" src="" alt="" class="w-full h-full object-cover" />
+    </div>
+  </div>
+
+  <div class="relative z-10 bg-[#ECEAE4] text-[#141412] antialiased selection:bg-[#0052B4] selection:text-[#F6F5F1] min-h-screen overflow-x-clip">
+
+    <!-- 1. ARCHITECTURAL EDITORIAL HERO -->
+    <section class="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-5 sm:px-8 bg-[#ECEAE4] arch-grid-bg border-b border-[#141412]/14 overflow-hidden">
+      <div class="max-w-7xl mx-auto relative z-10">
+
+        <!-- Top Index Hairline Strip -->
+        <div class="projects-hero flex items-center justify-between gap-4 pb-5 mb-10 border-b border-[#141412]/14 text-[11px] font-mono uppercase tracking-[0.18em]">
+          <div class="inline-flex items-center gap-2.5 text-[#141412] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span class="text-[#0052B4]">[ 00 ] Case Studies Archive</span>
+          </div>
+          <span class="hidden sm:inline text-[#5A5852]">Verified Field Deployments · PAN-INDIA</span>
         </div>
 
-        <h1 class="projects-hero text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#0F172A]">
-          Field Deployments & <span class="bg-gradient-to-r from-[#0284C7] via-[#0284C7] to-[#0369A1] bg-clip-text text-transparent">Site Case Studies.</span>
-        </h1>
+        <!-- Headline + Intro Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="text-4xl sm:text-6xl xl:text-[4.4rem] font-extrabold tracking-[-0.04em] leading-[1.05] text-[#141412]">
+              <span class="line-mask block overflow-hidden pb-1">
+                <span class="line-inner block">Field Deployments &amp;</span>
+              </span>
+              <span class="line-mask block overflow-hidden pb-2">
+                <span class="line-inner block text-[#0052B4]">Site Case Studies.</span>
+              </span>
+            </h1>
+          </div>
 
-        <p class="projects-hero text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          High-impact geomatics projects completed with centimeter-grade accuracy for state infrastructure agencies, highway developers, and renewable energy grids.
-        </p>
+          <div class="projects-hero lg:col-span-4 space-y-5 pb-1">
+            <p class="text-sm sm:text-base text-[#5A5852] leading-relaxed">
+              High-impact geomatics projects completed with centimeter-grade accuracy for state infrastructure agencies, highway developers, and renewable energy grids.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="/contact"
+                data-magnetic
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141412] hover:bg-[#0052B4] text-[#F6F5F1] text-xs font-mono font-semibold uppercase tracking-[0.12em] transition-colors shadow-[0_8px_22px_rgba(20,20,18,0.16)]"
+              >
+                <span>Submit KML / RFP</span>
+                <span>&rarr;</span>
+              </a>
+              <a
+                href="#deployments-archive"
+                data-scroll-to
+                data-magnetic
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#F6F5F1] hover:bg-[#E3E0D8] border border-[#141412]/16 text-[#141412] text-xs font-mono font-semibold uppercase tracking-[0.12em] transition-colors"
+              >
+                <span>Browse Archive</span>
+                <span>&darr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
 
-        <!-- Summary Telemetry Strip -->
-        <div class="projects-hero pt-8 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+        <!-- Hairline-Joined Summary Telemetry Grid -->
+        <div class="projects-hero mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#141412]/14 border border-[#141412]/14 rounded-2xl overflow-hidden shadow-[0_1px_0_rgba(255,255,255,0.65)]">
           {summaryMetrics.map((m) => (
-            <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-xs text-center">
-              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#0F172A]">{m.val}</div>
-              <div class="text-[11px] font-mono text-slate-500 mt-1 uppercase tracking-tight">{m.label}</div>
+            <div class="p-7 sm:p-8 bg-[#F6F5F1] hover:bg-[#ECEAE4]/85 transition-colors duration-300 flex flex-col justify-between gap-4 group">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em]">
+                <span class="font-semibold text-[#5A5852]">{m.label}</span>
+                <span class="text-[#78756E]">{m.code}</span>
+              </div>
+              <div class="text-4xl sm:text-5xl font-extrabold font-mono text-[#141412] tracking-tight flex items-baseline group-hover:translate-x-0.5 transition-transform">
+                {m.prefix && <span class="text-[#78756E] text-2xl sm:text-3xl mr-0.5">{m.prefix}</span>}
+                <span class="counter" data-target={m.target} data-decimals={m.decimals}>0</span>
+                <span class="text-[#0052B4] text-2xl sm:text-3xl ml-0.5 font-bold">{m.unit}</span>
+              </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
 
-    <!-- Projects Grid -->
-    <section class="py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((proj) => (
-          <article class="project-card group rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#0284C7] hover:shadow-xl hover:shadow-slate-900/5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-            <div>
-              <!-- Project Image with Telemetry Badges -->
-              <div class="relative h-60 overflow-hidden bg-slate-900">
-                <img 
-                  src={proj.img} 
-                  alt={proj.title} 
-                  loading="lazy" 
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" 
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-
-                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-mono font-bold text-[#0284C7] shadow-xs">
-                  {proj.tag}
-                </span>
-
-                <span class="absolute top-4 right-4 text-xs font-mono font-semibold text-white bg-slate-950/70 px-2 py-0.5 rounded backdrop-blur-md border border-white/10">
-                  {proj.code}
-                </span>
-
-                <div class="absolute bottom-3 left-4 right-4 text-[11px] font-mono text-white/90 truncate">
-                  CLIENT // {proj.client.toUpperCase()}
-                </div>
-              </div>
-
-              <!-- Content Body -->
-              <div class="p-6 space-y-4">
-                <div>
-                  <h2 class="text-xl font-bold text-[#0F172A] tracking-tight group-hover:text-[#0284C7] transition-colors leading-snug">
-                    {proj.title}
-                  </h2>
-                  <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                    <span class="font-mono text-slate-400 font-semibold uppercase text-[11px] block mb-0.5">Scope of Mission:</span>
-                    {proj.scope}
-                  </p>
-                </div>
-
-                <!-- Deliverable Pills -->
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  {proj.metrics.map((m) => (
-                    <span class="text-[10px] font-mono bg-[#F8FAFC] text-slate-700 px-2 py-0.5 rounded border border-slate-200 font-medium">
-                      ✓ {m}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <!-- Footer Accuracy Bar -->
-            <div class="px-6 py-4 border-t border-slate-100 bg-[#F8FAFC]/70 flex flex-col gap-1 text-xs font-mono">
-              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Verified Geodetic Accuracy</span>
-              <span class="font-bold text-[#0284C7]">{proj.accuracy}</span>
-            </div>
-          </article>
+    <!-- 2. SCROLL-VELOCITY REACTIVE SECTOR MARQUEE -->
+    <section class="py-6 bg-[#E3E0D8] border-b border-[#141412]/14 overflow-hidden" aria-label="Executed engineering sectors">
+      <div class="marquee flex w-max will-change-transform" data-marquee data-speed="54">
+        {[0, 1].map(() => (
+          <div class="marquee-group flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+            {sectorMarquee.map((item) => (
+              <span class="flex items-center gap-10 text-lg sm:text-2xl font-bold tracking-[-0.02em] text-[#141412]/80 whitespace-nowrap">
+                {item}
+                <span class="text-xs font-mono text-[#0052B4]">+</span>
+              </span>
+            ))}
+          </div>
         ))}
       </div>
+    </section>
 
-      <!-- Action Prompt Banner -->
-      <div class="mt-16 rounded-3xl p-8 sm:p-12 border border-slate-200 bg-white text-center space-y-5 shadow-xs">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0284C7]/10 text-xs font-mono font-bold text-[#0284C7]">
-          KML / MISSION FEASIBILITY
+    <!-- 3. FILTERABLE DEPLOYMENTS ARCHIVE (Plates Grid + 108.supply Index List) -->
+    <section id="deployments-archive" class="py-20 sm:py-28 px-5 sm:px-8 bg-[#ECEAE4] border-b border-[#141412]/14">
+      <div class="max-w-7xl mx-auto space-y-12">
+
+        <!-- Archive Controls Bar: Sector Filters + View Mode Switch -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#141412]/14">
+          <div class="space-y-3">
+            <span class="reveal-up block text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#0052B4]">
+              [ 01 ] Executed Missions
+            </span>
+            <h2 class="reveal-up text-3xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.08] text-[#141412]">
+              Proven spatial certainty <br class="hidden sm:inline" />across six core sectors.
+            </h2>
+          </div>
+
+          <!-- View Switcher (Plates / Index) -->
+          <div class="reveal-up inline-flex items-center self-start lg:self-end p-1 rounded-full bg-[#E3E0D8] border border-[#141412]/14 font-mono text-[11px]">
+            <button
+              type="button"
+              data-view-btn="grid"
+              aria-pressed="true"
+              class="view-btn px-4 py-1.5 rounded-full font-semibold uppercase tracking-wider transition-colors bg-[#141412] text-[#F6F5F1] cursor-pointer"
+            >
+              Plates Grid
+            </button>
+            <button
+              type="button"
+              data-view-btn="index"
+              aria-pressed="false"
+              class="view-btn px-4 py-1.5 rounded-full font-semibold uppercase tracking-wider transition-colors text-[#5A5852] hover:text-[#141412] cursor-pointer"
+            >
+              Index List
+            </button>
+          </div>
         </div>
-        <h3 class="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+
+        <!-- Sector Filter Pills -->
+        <div class="reveal-up flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by sector">
+            {filters.map((f, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-filter={f.id}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class={`filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all duration-200 cursor-pointer border ${
+                  idx === 0
+                    ? 'bg-[#141412] text-[#F6F5F1] border-[#141412] shadow-xs'
+                    : 'bg-[#F6F5F1] text-[#5A5852] border-[#141412]/14 hover:border-[#0052B4]/50 hover:text-[#141412]'
+                }`}
+              >
+                <span>{f.label}</span>
+                <span class={`text-[10px] ${idx === 0 ? 'text-sky-300' : 'text-[#78756E]'}`}>
+                  [{f.count}]
+                </span>
+              </button>
+            ))}
+          </div>
+          <span id="visible-count" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#78756E]">
+            Showing 06 / 06 Dossiers
+          </span>
+        </div>
+
+        <!-- VIEW A: MOUNTED PLATES GRID -->
+        <div id="projects-grid-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((proj, idx) => (
+            <article
+              data-sector={proj.sector}
+              class="project-card tilt-card group rounded-2xl bg-[#F6F5F1] border border-[#141412]/14 hover:border-[#0052B4]/55 hover:shadow-[0_22px_50px_rgba(20,20,18,0.08)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden will-change-transform"
+            >
+              <div>
+                <!-- Mounted Field Photo Frame -->
+                <div class="p-2.5 bg-[#E3E0D8]/60 border-b border-[#141412]/12">
+                  <div class="relative h-56 rounded-xl overflow-hidden bg-[#141412] border border-[#141412]/12">
+                    <img
+                      src={proj.img}
+                      alt={proj.title}
+                      loading="lazy"
+                      class="project-parallax-img w-full h-[116%] -top-[8%] relative object-cover brightness-95 group-hover:brightness-100 group-hover:scale-[1.03] transition-[filter,transform] duration-700 will-change-transform"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#141412]/80 via-transparent to-[#141412]/20 pointer-events-none"></div>
+
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#F6F5F1]/95 backdrop-blur-md text-[10px] font-mono font-bold text-[#0052B4] border border-[#141412]/12 shadow-xs">
+                      {proj.tag}
+                    </span>
+
+                    <span class="absolute top-3 right-3 text-[10px] font-mono font-semibold text-[#F6F5F1] bg-[#141412]/75 px-2.5 py-1 rounded-md backdrop-blur-md border border-[#F6F5F1]/15">
+                      [{proj.code}]
+                    </span>
+
+                    <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 text-[10px] font-mono text-[#E3E0D8]/95">
+                      <span class="truncate">CLIENT // {proj.client.toUpperCase()}</span>
+                      <span class="font-bold text-[#F6F5F1] shrink-0">0{idx + 1}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 space-y-4">
+                  <div>
+                    <h3 class="text-xl font-extrabold text-[#141412] tracking-[-0.025em] group-hover:text-[#0052B4] transition-colors leading-snug">
+                      {proj.title}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[#5A5852] mt-2.5 leading-relaxed">
+                      <span class="font-mono text-[#78756E] font-semibold uppercase tracking-[0.12em] text-[10px] block mb-1">
+                        Scope of Mission
+                      </span>
+                      {proj.scope}
+                    </p>
+                  </div>
+
+                  <!-- Deliverable Pills -->
+                  <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[#141412]/10">
+                    {proj.metrics.map((m) => (
+                      <span class="text-[10px] font-mono bg-[#ECEAE4] text-[#141412] px-2.5 py-1 rounded-md border border-[#141412]/10 font-medium">
+                        ✓ {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Footer Accuracy Bar -->
+              <div class="px-6 py-4 border-t border-[#141412]/12 bg-[#E3E0D8]/55 flex flex-col gap-1 text-xs font-mono">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.14em] text-[#5A5852]">
+                  <span class="font-semibold">Verified Geodetic Accuracy</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                </div>
+                <span class="font-bold text-[#0052B4]">{proj.accuracy}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- VIEW B: 108.SUPPLY TYPOGRAPHIC INDEX LIST (Hidden by default) -->
+        <div id="projects-index-view" class="hidden">
+          <ul id="projects-hover-list" class="border-t border-[#141412]/16">
+            {projects.map((proj, idx) => (
+              <li
+                data-sector={proj.sector}
+                data-img={proj.img}
+                class="project-index-row border-b border-[#141412]/14"
+              >
+                <a
+                  href={`/contact?project=${proj.code}`}
+                  class="group grid grid-cols-12 items-center gap-4 py-6 sm:py-7 px-2 -mx-2 rounded-xl hover:bg-[#F6F5F1] transition-[padding,background-color] duration-300 lg:hover:pl-5"
+                >
+                  <span class="col-span-4 sm:col-span-2 text-xs font-mono font-semibold text-[#78756E] group-hover:text-[#0052B4] transition-colors">
+                    0{idx + 1} · [{proj.code}]
+                  </span>
+
+                  <div class="col-span-8 sm:col-span-6 lg:col-span-5">
+                    <div class="text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#0052B4] mb-1">
+                      {proj.client}
+                    </div>
+                    <h3 class="text-lg sm:text-2xl font-extrabold tracking-[-0.025em] text-[#141412] group-hover:text-[#0052B4] transition-colors">
+                      {proj.title}
+                    </h3>
+                  </div>
+
+                  <p class="hidden lg:block lg:col-span-3 text-xs text-[#5A5852] leading-relaxed">
+                    {proj.scope}
+                  </p>
+
+                  <div class="col-span-12 sm:col-span-4 lg:col-span-2 flex sm:flex-col sm:items-end justify-between gap-2 text-[10px] font-mono">
+                    <span class="px-2.5 py-1 rounded-md bg-[#E3E0D8] border border-[#141412]/12 font-semibold text-[#141412]">
+                      {proj.tag}
+                    </span>
+                    <span class="text-[#0052B4] font-semibold sm:text-right">{proj.accuracy.split('·')[0].trim()}</span>
+                  </div>
+
+                  <!-- Mobile thumbnail -->
+                  <div class="col-span-12 lg:hidden mt-1 p-1.5 rounded-xl bg-[#E3E0D8]/70 border border-[#141412]/12">
+                    <div class="h-44 rounded-lg overflow-hidden bg-[#141412] relative">
+                      <img src={proj.img} alt={proj.title} loading="lazy" class="w-full h-full object-cover" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-[#141412]/70 via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3 left-3.5 text-[10px] font-mono text-[#F6F5F1]">{proj.accuracy}</span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. ARCHITECTURAL PROPOSAL CTA -->
+    <section class="py-24 sm:py-28 px-5 sm:px-8 bg-[#F6F5F1] relative overflow-hidden">
+      <div class="cta-card max-w-5xl mx-auto rounded-2xl p-10 sm:p-16 border border-[#141412]/16 bg-[#ECEAE4] arch-grid-bg text-center space-y-7 shadow-[0_24px_60px_rgba(20,20,18,0.07)] relative overflow-hidden">
+        <!-- Corner registration crosshairs -->
+        <span class="absolute top-4 left-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+        <span class="absolute top-4 right-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+        <span class="absolute bottom-4 left-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+        <span class="absolute bottom-4 right-5 font-mono text-xs text-[#141412]/30 select-none" aria-hidden="true">+</span>
+
+        <div class="cta-glow absolute -top-28 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-[#0052B4]/10 blur-[110px] rounded-full pointer-events-none"></div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#E3E0D8] border border-[#141412]/12 text-[11px] font-mono text-[#0052B4] font-semibold uppercase tracking-[0.16em] relative">
+          [ 02 ] KML / Mission Feasibility
+        </div>
+
+        <h3 class="text-3xl sm:text-5xl font-extrabold text-[#141412] tracking-[-0.035em] leading-[1.08] relative">
           Have an upcoming infrastructure or corridor project?
         </h3>
-        <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+
+        <p class="text-[#5A5852] text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed relative">
           Share your survey boundary coordinates or alignment shapefiles. CRD Infratech will draft an equipment allocation breakdown and pricing proposal within 24 hours.
         </p>
-        <div class="pt-2">
-          <a 
-            href="/contact" 
-            class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm transition-all shadow-md shadow-[#0284C7]/20"
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 relative">
+          <a
+            href="/contact"
+            data-magnetic
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-4 rounded-full bg-[#141412] hover:bg-[#0052B4] active:scale-[0.98] text-[#F6F5F1] font-semibold text-sm transition-colors shadow-[0_8px_24px_rgba(20,20,18,0.18)]"
           >
             <span>Request Geodetic Proposal</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
+          </a>
+          <a
+            href="/services"
+            data-magnetic
+            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#F6F5F1] hover:bg-[#E3E0D8] active:scale-[0.98] border border-[#141412]/15 text-[#141412] font-semibold text-sm transition-colors"
+          >
+            Inspect Survey Specs &rarr;
           </a>
         </div>
       </div>
@@ -197,43 +442,476 @@ const summaryMetrics = [
   </div>
 </Layout>
 
+<style is:global>
+  /* Lenis base styles */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  /* Warm architectural paper grain */
+  .paper-grain {
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Engineering coordinate drafting grid */
+  .arch-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(20, 20, 18, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 20, 18, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Index view hover dim siblings */
+  #projects-hover-list:hover .project-index-row { opacity: 0.38; }
+  #projects-hover-list .project-index-row { transition: opacity 0.35s ease; }
+  #projects-hover-list:hover .project-index-row:hover { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { transform: none !important; }
+  }
+</style>
+
 <script>
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import Lenis from 'lenis';
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const initProjectAnimations = () => {
-    gsap.from('.projects-hero', {
-      y: 28,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.1,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity'
+  let cleanupProjectsPage: (() => void) | null = null;
+
+  const initProjectsPage = () => {
+    cleanupProjectsPage?.();
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const ac = new AbortController();
+    const { signal } = ac;
+
+    let lenis: Lenis | null = null;
+    const tickerCallbacks: Array<(time: number, deltaMs: number) => void> = [];
+
+    const ctx = gsap.context(() => {
+      // ───────────────── 1. SMOOTH SCROLL (Lenis ⇄ ScrollTrigger) ─────────────────
+      if (!reduceMotion) {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 1.4
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+        const rafTick = (time: number) => lenis?.raf(time * 1000);
+        gsap.ticker.add(rafTick);
+        tickerCallbacks.push(rafTick);
+        gsap.ticker.lagSmoothing(0);
+
+        document.querySelectorAll<HTMLAnchorElement>('a[data-scroll-to], a[href^="#"]').forEach((a) => {
+          a.addEventListener(
+            'click',
+            (e) => {
+              const href = a.getAttribute('href');
+              if (!href || href.length < 2 || !href.startsWith('#')) return;
+              const target = document.querySelector<HTMLElement>(href);
+              if (!target) return;
+              e.preventDefault();
+              lenis?.scrollTo(target, { offset: -90, duration: 1.25 });
+            },
+            { signal }
+          );
+        });
+      }
+
+      // ───────────────── 2. SCROLL PROGRESS BAR ─────────────────
+      gsap.to('#scroll-progress', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.2
+        }
+      });
+
+      // ───────────────── 3. HERO MASKED LINE REVEAL ─────────────────
+      if (!reduceMotion) {
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .from('.line-inner', { yPercent: 110, duration: 1, stagger: 0.12 }, 0.08)
+          .from(
+            '.projects-hero',
+            {
+              y: 26,
+              opacity: 0,
+              duration: 0.85,
+              stagger: 0.09,
+              clearProps: 'transform,opacity'
+            },
+            0.22
+          );
+      }
+
+      // ───────────────── 4. ANIMATED COUNTERS ─────────────────
+      document.querySelectorAll<HTMLElement>('.counter').forEach((counter) => {
+        const target = parseFloat(counter.dataset.target || '0');
+        const decimals = parseInt(counter.dataset.decimals || '0', 10);
+        const fmt = (n: number) =>
+          n.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+
+        if (reduceMotion) {
+          counter.textContent = fmt(target);
+          return;
+        }
+
+        const state = { v: 0 };
+        ScrollTrigger.create({
+          trigger: counter,
+          start: 'top 92%',
+          once: true,
+          onEnter: () => {
+            gsap.to(state, {
+              v: target,
+              duration: 1.6,
+              ease: 'power2.out',
+              onUpdate: () => (counter.textContent = fmt(state.v)),
+              onComplete: () => (counter.textContent = fmt(target))
+            });
+          }
+        });
+      });
+
+      // ───────────────── 5. VELOCITY-REACTIVE MARQUEE ─────────────────
+      if (!reduceMotion) {
+        document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((el) => {
+          const group = el.querySelector<HTMLElement>('.marquee-group');
+          if (!group) return;
+
+          const speed = parseFloat(el.dataset.speed || '54');
+          let x = 0;
+          let boost = 0;
+          let paused = false;
+
+          el.addEventListener('mouseenter', () => (paused = true), { signal });
+          el.addEventListener('mouseleave', () => (paused = false), { signal });
+
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top bottom',
+            end: 'bottom top',
+            onUpdate: (self) => {
+              boost = gsap.utils.clamp(-8, 8, self.getVelocity() / 300);
+            }
+          });
+
+          const tick = (_t: number, deltaMs: number) => {
+            const dt = deltaMs / 1000;
+            boost *= 0.92;
+            const v = paused ? 0 : speed + Math.abs(boost) * 40;
+            x -= v * dt;
+            const w = group.offsetWidth;
+            if (w > 0 && x <= -w) x += w;
+            gsap.set(el, { x });
+          };
+          gsap.ticker.add(tick);
+          tickerCallbacks.push(tick);
+        });
+      }
+
+      // ───────────────── 6. SCROLL REVEALS & IMAGE PARALLAX ─────────────────
+      if (!reduceMotion) {
+        gsap.set('.reveal-up', { y: 32, opacity: 0 });
+        ScrollTrigger.batch('.reveal-up', {
+          start: 'top 90%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity'
+            })
+        });
+
+        gsap.set('.project-card', { y: 46, opacity: 0 });
+        ScrollTrigger.batch('.project-card', {
+          start: 'top 90%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity'
+            })
+        });
+
+        document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
+          const img = card.querySelector<HTMLElement>('.project-parallax-img');
+          if (!img) return;
+          gsap.fromTo(
+            img,
+            { yPercent: -5 },
+            {
+              yPercent: 5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+              }
+            }
+          );
+        });
+
+        gsap.from('.cta-card', {
+          y: 50,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.95,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.cta-card', start: 'top 88%', once: true }
+        });
+        gsap.to('.cta-glow', {
+          y: 70,
+          ease: 'none',
+          scrollTrigger: { trigger: '.cta-card', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      }
+
+      // ───────────────── 7. SECTOR FILTERING & VIEW SWITCHER ─────────────────
+      const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+      const viewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.view-btn'));
+      const gridView = document.getElementById('projects-grid-view');
+      const indexView = document.getElementById('projects-index-view');
+      const countEl = document.getElementById('visible-count');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+      const rows = Array.from(document.querySelectorAll<HTMLElement>('.project-index-row'));
+
+      let activeFilter = 'all';
+      let activeView: 'grid' | 'index' = 'grid';
+
+      const applyFilter = (sector: string) => {
+        activeFilter = sector;
+        let visibleCards: HTMLElement[] = [];
+        let visibleRows: HTMLElement[] = [];
+
+        cards.forEach((card) => {
+          const match = sector === 'all' || card.dataset.sector === sector;
+          card.classList.toggle('hidden', !match);
+          if (match) visibleCards.push(card);
+        });
+
+        rows.forEach((row) => {
+          const match = sector === 'all' || row.dataset.sector === sector;
+          row.classList.toggle('hidden', !match);
+          if (match) visibleRows.push(row);
+        });
+
+        const count = String(visibleCards.length).padStart(2, '0');
+        if (countEl) countEl.textContent = `Showing ${count} / 06 Dossiers`;
+
+        const animateTargets = activeView === 'grid' ? visibleCards : visibleRows;
+        if (!reduceMotion && animateTargets.length) {
+          gsap.fromTo(
+            animateTargets,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.06,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity'
+            }
+          );
+        }
+
+        ScrollTrigger.refresh();
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener(
+          'click',
+          () => {
+            const target = btn.dataset.filter || 'all';
+            if (target === activeFilter) return;
+
+            filterBtns.forEach((b) => {
+              const isSelected = b === btn;
+              b.setAttribute('aria-selected', String(isSelected));
+              b.className = `filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold transition-all duration-200 cursor-pointer border ${
+                isSelected
+                  ? 'bg-[#141412] text-[#F6F5F1] border-[#141412] shadow-xs'
+                  : 'bg-[#F6F5F1] text-[#5A5852] border-[#141412]/14 hover:border-[#0052B4]/50 hover:text-[#141412]'
+              }`;
+              const badge = b.querySelector('span:last-child');
+              if (badge) {
+                badge.className = `text-[10px] ${isSelected ? 'text-sky-300' : 'text-[#78756E]'}`;
+              }
+            });
+
+            applyFilter(target);
+          },
+          { signal }
+        );
+      });
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener(
+          'click',
+          () => {
+            const nextView = (btn.dataset.viewBtn as 'grid' | 'index') || 'grid';
+            if (nextView === activeView || !gridView || !indexView) return;
+            activeView = nextView;
+
+            viewBtns.forEach((b) => {
+              const isSelected = b === btn;
+              b.setAttribute('aria-pressed', String(isSelected));
+              b.className = `view-btn px-4 py-1.5 rounded-full font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                isSelected ? 'bg-[#141412] text-[#F6F5F1]' : 'text-[#5A5852] hover:text-[#141412]'
+              }`;
+            });
+
+            if (activeView === 'grid') {
+              indexView.classList.add('hidden');
+              gridView.classList.remove('hidden');
+            } else {
+              gridView.classList.add('hidden');
+              indexView.classList.remove('hidden');
+            }
+
+            applyFilter(activeFilter);
+          },
+          { signal }
+        );
+      });
+
+      // ───────────────── 8. INDEX LIST CURSOR PREVIEW ─────────────────
+      if (isDesktop && !reduceMotion) {
+        const preview = document.getElementById('projects-cursor-preview');
+        const previewImg = document.getElementById('projects-cursor-preview-img') as HTMLImageElement | null;
+        const list = document.getElementById('projects-hover-list');
+
+        if (preview && previewImg && list) {
+          const xTo = gsap.quickTo(preview, 'x', { duration: 0.55, ease: 'power3' });
+          const yTo = gsap.quickTo(preview, 'y', { duration: 0.55, ease: 'power3' });
+
+          window.addEventListener(
+            'mousemove',
+            (e) => {
+              xTo(e.clientX + 26);
+              yTo(e.clientY - 108);
+            },
+            { signal }
+          );
+
+          list.querySelectorAll<HTMLElement>('.project-index-row').forEach((row) => {
+            row.addEventListener(
+              'mouseenter',
+              () => {
+                const src = row.dataset.img;
+                if (src && previewImg.getAttribute('src') !== src) {
+                  previewImg.setAttribute('src', src);
+                }
+                gsap.to(preview, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
+              },
+              { signal }
+            );
+            row.addEventListener(
+              'mouseleave',
+              () => {
+                gsap.to(preview, { opacity: 0, scale: 0.75, duration: 0.3, ease: 'power3.in' });
+              },
+              { signal }
+            );
+          });
+        }
+      }
+
+      // ───────────────── 9. CARD TILT & MAGNETIC BUTTONS ─────────────────
+      if (isDesktop && !reduceMotion) {
+        document.querySelectorAll<HTMLElement>('.tilt-card').forEach((card) => {
+          const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
+          const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
+          card.addEventListener(
+            'mousemove',
+            (e) => {
+              gsap.set(card, { transformPerspective: 900 });
+              const r = card.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width - 0.5;
+              const py = (e.clientY - r.top) / r.height - 0.5;
+              ry(px * 4.5);
+              rx(-py * 4.5);
+            },
+            { signal }
+          );
+          card.addEventListener(
+            'mouseleave',
+            () => {
+              rx(0);
+              ry(0);
+            },
+            { signal }
+          );
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+          const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.6)' });
+          const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.6)' });
+
+          el.addEventListener(
+            'mousemove',
+            (e) => {
+              const r = el.getBoundingClientRect();
+              xTo((e.clientX - (r.left + r.width / 2)) * 0.24);
+              yTo((e.clientY - (r.top + r.height / 2)) * 0.32);
+            },
+            { signal }
+          );
+          el.addEventListener(
+            'mouseleave',
+            () => {
+              xTo(0);
+              yTo(0);
+            },
+            { signal }
+          );
+        });
+      }
     });
 
-    const cards = document.querySelectorAll('.project-card');
-    if (cards.length) {
-      gsap.from(cards, {
-        scrollTrigger: {
-          trigger: cards[0],
-          start: 'top 85%',
-          once: true
-        },
-        y: 35,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity'
-      });
-    }
+    ScrollTrigger.refresh();
+
+    cleanupProjectsPage = () => {
+      ac.abort();
+      tickerCallbacks.forEach((fn) => gsap.ticker.remove(fn));
+      ctx.revert();
+      lenis?.destroy();
+      lenis = null;
+    };
   };
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    initProjectAnimations();
+    initProjectsPage();
   } else {
-    document.addEventListener('DOMContentLoaded', initProjectAnimations);
+    document.addEventListener('DOMContentLoaded', initProjectsPage);
   }
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  document.addEventListener('astro:after-swap', initProjectsPage);
+  document.addEventListener('astro:before-swap', () => {
+    cleanupProjectsPage?.();
+    cleanupProjectsPage = null;
+  });
 </script>
