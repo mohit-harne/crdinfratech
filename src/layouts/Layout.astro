@@ -1,6 +1,7 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '@vercel/analytics/astro'
 import '../styles/global.css';
 
 interface Props {
@@ -22,6 +23,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href="/crd_logo.png" />
+    <Analytics />
   </head>
   <body class="relative bg-[#FAFAFC] text-[#0F172A] min-h-screen overflow-x-hidden selection:bg-[#0284C7] selection:text-white">
     <Navbar />
